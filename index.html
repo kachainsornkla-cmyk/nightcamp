@@ -1,0 +1,4206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nightcamp Codex Hub — หน้าหลัก / ฝังแก่นโพรง / คู่มือรูน & ขอบสี</title>
+<style>
+  :root {
+    --bg: #080d17;
+    --bg-2: #0b101b;
+    --panel: #121a2b;
+    --panel-2: #18233a;
+    --panel-3: #1e2c47;
+    --border: #2a3958;
+    --border-soft: rgba(42, 57, 88, 0.65);
+    --text: #eef2ff;
+    --muted: #94a3b8;
+    --atk: #fb7185;
+    --atk-bg: rgba(244, 63, 94, 0.14);
+    --def: #38bdf8;
+    --def-bg: rgba(56, 189, 248, 0.14);
+    --w: #f59e0b;
+    --d: #60a5fa;
+    --a: #c084fc;
+    --t1: #cbd5e1;
+    --t2: #60a5fa;
+    --t3: #facc15;
+    --green: #34d399;
+    --crimson: #e11d48;
+    --gold: #ffd166;
+    --gold-border: #a86c00;
+    --plain: #5eead4;
+    --plain-border: #2f7d45;
+    --grey: #cbd5e1;
+    --grey-border: #6b7080;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(136, 19, 55, 0.28) 0%, transparent 38%),
+      radial-gradient(circle at 88% 4%, rgba(56, 189, 248, 0.16) 0%, transparent 36%),
+      linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 55%, #060910 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── Top Persistent Navbar ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 14, 24, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(71, 85, 105, 0.45);
+  }
+  .topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #be123c, #4c1d95);
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    box-shadow: 0 0 18px rgba(190, 18, 60, 0.28);
+  }
+  .brand-text b {
+    display: block;
+    font-size: 14.5px;
+    letter-spacing: 0.2px;
+    line-height: 1.15;
+  }
+  .brand-text span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: rgba(18, 26, 43, 0.85);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .nav-btn:hover { color: #fff; border-color: #4f6799; background: var(--panel-2); }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: #60a5fa;
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(37, 99, 235, 0.35);
+  }
+  .nav-btn.nav-flesh.active {
+    background: linear-gradient(135deg, #be123c, #9f1239);
+    border-color: #fb7185;
+    box-shadow: 0 2px 12px rgba(190, 18, 60, 0.35);
+  }
+  .nav-btn.nav-runes.active {
+    background: linear-gradient(135deg, #6d28d9, #4c1d95);
+    border-color: #c084fc;
+    box-shadow: 0 2px 12px rgba(109, 40, 217, 0.35);
+  }
+  .nav-btn.nav-fish.active {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    border-color: #5eead4;
+    box-shadow: 0 2px 12px rgba(13, 148, 136, 0.35);
+  }
+  .nav-btn.nav-items.active {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border-color: #fbbf24;
+    box-shadow: 0 2px 12px rgba(217, 119, 6, 0.35);
+  }
+  .nav-btn.nav-skillrunes.active {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border-color: #38bdf8;
+    box-shadow: 0 2px 12px rgba(2, 132, 199, 0.35);
+  }
+  .hub-card.hc-skillrunes { border-top: 3px solid #38bdf8; }
+  .hub-card.hc-skillrunes:hover { border-color: #7dd3fc; }
+  header.view-header.sr-hdr {
+    background: linear-gradient(135deg, rgba(3, 105, 161, 0.45), rgba(19, 27, 44, 0.94));
+    border-color: rgba(56, 189, 248, 0.42);
+  }
+  .sr-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 960px) { .sr-steps { grid-template-columns: 1fr; } }
+  .sr-step-card {
+    background: rgba(18, 26, 43, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sr-step-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #7dd3fc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sr-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .sr-chip {
+    background: rgba(15, 23, 42, 0.85);
+    color: #cbd5e1;
+    border: 1px solid rgba(71, 85, 105, 0.55);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sr-chip:hover { border-color: #38bdf8; color: #fff; }
+  .sr-chip.active {
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    border-color: #7dd3fc;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+  }
+  .sr-chip .sr-tier-tag {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fde68a;
+  }
+  .sr-summary {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sr-group-block {
+    margin-bottom: 18px;
+    background: rgba(18, 26, 43, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .sr-group-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(71, 85, 105, 0.4);
+  }
+  .sr-group-hdr h3 { margin: 0; font-size: 15.5px; }
+  .sr-rune-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 10px;
+  }
+  .sr-rune-card {
+    background: rgba(8, 13, 23, 0.78);
+    border: 1px solid rgba(51, 65, 85, 0.85);
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .sr-rune-ico {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(100, 116, 139, 0.45);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .sr-rune-ico img { width: 32px; height: 32px; object-fit: contain; }
+  .sr-rune-body { flex: 1; min-width: 0; }
+  .sr-rune-title { font-weight: 700; font-size: 13.2px; color: #f8fafc; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sr-rune-desc { font-size: 12px; color: #cbd5e1; margin-top: 3px; line-height: 1.4; }
+  .sr-rune-note { font-size: 11px; color: #fbbf24; margin-top: 4px; }
+  .hub-card.hc-fish { border-top: 3px solid #2dd4bf; }
+  .hub-card.hc-fish:hover { border-color: #5eead4; }
+  .hub-card.hc-items { border-top: 3px solid #fbbf24; }
+  .hub-card.hc-items:hover { border-color: #fde047; }
+  header.view-header.fish-hdr {
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.52), rgba(19, 27, 44, 0.94));
+    border-color: rgba(94, 234, 212, 0.42);
+  }
+  .b-rar-common { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.38); }
+  .b-rar-rare { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+  .b-rar-legend { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.55); }
+  .b-rar-junk { background: rgba(120, 113, 108, 0.22); color: #d6d3d1; border: 1px solid rgba(168, 162, 158, 0.38); }
+  .fish-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .fish-stat {
+    background: rgba(8, 13, 23, 0.62);
+    border: 1px solid rgba(42, 57, 88, 0.7);
+    border-radius: 7px;
+    padding: 5px 7px;
+    text-align: center;
+  }
+  .fish-stat .k { font-size: 10px; color: var(--muted); display: block; }
+  .fish-stat .v { font-size: 12.2px; font-weight: 800; color: #f8fafc; }
+  .spot-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .spot-chip {
+    font-size: 11.2px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    color: #e2e8f0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: border-color 0.12s ease;
+  }
+  .spot-chip:hover { border-color: #5eead4; color: #fff; }
+  .spot-fish-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 6px;
+  }
+  .spot-fish-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(8, 13, 23, 0.72);
+    border: 1px solid rgba(42, 57, 88, 0.75);
+    border-radius: 8px;
+    padding: 5px 7px;
+    cursor: pointer;
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  .spot-fish-chip:hover { border-color: #5eead4; transform: translateY(-1px); }
+  .spot-fish-chip .sfn { font-size: 11.8px; font-weight: 700; color: #f8fafc; line-height: 1.2; }
+  .spot-fish-chip .sfp { font-size: 10.6px; color: #94a3b8; }
+  .rod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .fish-subpanel { display: none; }
+  .fish-subpanel.active { display: block; }
+  .nav-search-btn {
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .nav-search-btn:hover { color: #fff; border-color: #60a5fa; }
+  .kbd {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid #334155;
+    color: #cbd5e1;
+  }
+
+  /* ── Layout ── */
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 16px 56px;
+  }
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Home Landing View ── */
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.22), transparent 45%),
+      linear-gradient(135deg, rgba(136, 19, 55, 0.42), rgba(18, 26, 43, 0.94) 55%, rgba(30, 27, 75, 0.82));
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 20px;
+    padding: 28px 26px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    color: #fde047;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.2vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+  }
+  .hero p {
+    margin: 0 0 18px;
+    color: #cbd5e1;
+    max-width: 720px;
+    font-size: 14.5px;
+  }
+  .hero-search-wrap {
+    position: relative;
+    max-width: 620px;
+  }
+  .hero-search {
+    width: 100%;
+    padding: 13px 16px 13px 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    background: rgba(8, 13, 23, 0.85);
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+    transition: 0.15s ease;
+  }
+  .hero-search:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+  }
+  .hero-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+  .global-results {
+    margin-top: 10px;
+    background: rgba(11, 16, 27, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-height: 360px;
+    overflow-y: auto;
+    display: none;
+  }
+  .global-results.open { display: block; }
+  .gr-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(42, 57, 88, 0.55);
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .gr-item:last-child { border-bottom: none; }
+  .gr-item:hover { background: rgba(37, 99, 235, 0.16); }
+  .gr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .gr-title { font-weight: 700; font-size: 13.5px; color: #f8fafc; }
+  .gr-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 440px; }
+  .gr-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .stat-card .sk { font-size: 12px; color: var(--muted); }
+  .stat-card .sv { font-size: 26px; font-weight: 800; color: #f8fafc; line-height: 1.2; margin-top: 2px; }
+  .stat-card .ss { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+
+  .hub-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .hub-card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .hub-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .hub-card.hc-flesh { border-top: 3px solid var(--atk); }
+  .hub-card.hc-flesh:hover { border-color: var(--atk); }
+  .hub-card.hc-runes { border-top: 3px solid #a78bfa; }
+  .hub-card.hc-runes:hover { border-color: #c084fc; }
+  .hub-card.hc-border { border-top: 3px solid #facc15; }
+  .hub-card.hc-border:hover { border-color: #fde047; }
+  .hc-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    background: rgba(11, 16, 27, 0.72);
+    border: 1px solid var(--border);
+  }
+  .hub-card h3 { margin: 0; font-size: 18px; color: #f8fafc; }
+  .hub-card p { margin: 0; font-size: 13px; color: #cbd5e1; flex: 1; }
+  .hc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .hc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-top: 2px;
+  }
+
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  /* ── Shared Headers / Pills / Controls ── */
+  header.view-header {
+    background: linear-gradient(135deg, rgba(136, 19, 55, 0.45), rgba(19, 27, 44, 0.92));
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  header.view-header.rune-hdr {
+    background: linear-gradient(135deg, rgba(76, 29, 149, 0.52), rgba(19, 27, 44, 0.94));
+    border-color: rgba(192, 132, 252, 0.4);
+  }
+  header.view-header h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header.view-header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 13.5px;
+  }
+  .cost-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    background: rgba(11, 16, 27, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .pill strong { color: #fde047; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .tab {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab:hover { color: var(--text); border-color: #4b618f; }
+  .tab.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border-color: #60a5fa;
+  }
+  .tab.w.active { background: linear-gradient(135deg, #d97706, #b45309); border-color: #fbbf24; }
+  .tab.d.active { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: #38bdf8; }
+  .tab.a.active { background: linear-gradient(135deg, #7c3aed, #6d28d9); border-color: #c084fc; }
+  .tab-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .tab-cnt {
+    font-size: 11px;
+    opacity: 0.85;
+    font-weight: 600;
+  }
+
+  .right-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type="text"], select, input[type="number"] {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 13px;
+    outline: none;
+    font-family: inherit;
+  }
+  input[type="text"]:focus, select:focus, input[type="number"]:focus {
+    border-color: #60a5fa;
+  }
+  .toggle-s2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn-ghost {
+    background: rgba(18, 26, 43, 0.9);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.14s ease;
+  }
+  .btn-ghost:hover { border-color: #60a5fa; color: #fff; background: var(--panel-2); }
+  .btn-gold {
+    background: linear-gradient(135deg, rgba(168, 108, 0, 0.45), rgba(113, 63, 18, 0.55));
+    color: #ffeec2;
+    border: 1px solid rgba(255, 209, 102, 0.55);
+  }
+  .btn-gold:hover { border-color: #fde047; color: #fff; }
+
+  /* ── Cards (Flesh Core + Runes) ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: #4f6799; }
+  .card.atk { border-top: 3px solid var(--atk); }
+  .card.def { border-top: 3px solid var(--def); }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0;
+  }
+  .card-id {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-atk { background: var(--atk-bg); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+  .b-def { background: var(--def-bg); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .b-warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.42); }
+  .b-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.42); }
+  .b-elem { background: rgba(56, 189, 248, 0.14); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .b-fixed { background: rgba(100, 116, 139, 0.22); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+  .b-gold { background: rgba(255, 209, 102, 0.16); color: #ffd166; border: 1px solid rgba(255, 209, 102, 0.55); }
+  .b-plain { background: rgba(47, 125, 69, 0.24); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.45); }
+  .b-grey { background: rgba(107, 112, 128, 0.24); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.42); }
+
+  .slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .slot-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+  }
+  .st-w { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+  .st-d { background: rgba(96, 165, 250, 0.15); color: #93c5fd; border-color: rgba(96, 165, 250, 0.35); }
+  .st-a { background: rgba(192, 132, 252, 0.15); color: #e9d5ff; border-color: rgba(192, 132, 252, 0.35); }
+  .st-s { background: rgba(99, 102, 241, 0.16); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.38); }
+  .sc-basic { background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .sc-both { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .sc-all { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.38); }
+  .sc-hit { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.38); }
+
+  .effect-box {
+    background: rgba(11, 16, 27, 0.65);
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: #f8fafc;
+  }
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .tier {
+    background: rgba(11, 16, 27, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 6px;
+    text-align: center;
+  }
+  .tier .lbl { font-size: 10.5px; color: var(--muted); display: block; }
+  .tier .val { font-size: 13px; font-weight: 800; line-height: 1.3; }
+  .tier.t1 .val { color: var(--t1); }
+  .tier.t2 .val { color: var(--t2); }
+  .tier.t3 { border-color: rgba(250, 204, 21, 0.45); background: rgba(113, 63, 18, 0.22); }
+  .tier.t3 .val { color: var(--t3); }
+  .tier.selected-tier {
+    box-shadow: 0 0 0 1px #c084fc, inset 0 0 14px rgba(192, 132, 252, 0.15);
+    border-color: #c084fc;
+  }
+
+  .tip {
+    font-size: 12.2px;
+    color: #cbd5e1;
+    border-left: 3px solid var(--green);
+    padding-left: 9px;
+  }
+
+  /* ── Rune Card Specific ── */
+  .rune-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .rune-card-head {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .rune-art {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(8, 13, 23, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+  }
+  .rune-art img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    image-rendering: auto;
+  }
+  .rune-art svg { width: 52px; height: 52px; display: block; }
+  .rune-art-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: rgba(8, 13, 23, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .rune-art-sm img, .rune-art-sm svg { width: 28px; height: 28px; object-fit: contain; display: block; }
+
+  /* ── Market Border Checker ── */
+  .market-checker {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(18, 26, 43, 0.96) 55%, rgba(168, 108, 0, 0.12));
+    border: 1px solid rgba(94, 234, 212, 0.38);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .market-checker h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mc-inputs {
+    display: grid;
+    grid-template-columns: minmax(260px, 2fr) repeat(3, minmax(96px, 0.65fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .mc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 8px 0 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .mc-bar-wrap {
+    position: relative;
+    margin: 18px 0 8px;
+  }
+  .mc-bar {
+    display: flex;
+    height: 26px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+  }
+  .mc-pin {
+    position: absolute;
+    top: -7px;
+    width: 4px;
+    height: 40px;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 0 0 2px #0b101b, 0 0 12px rgba(255, 255, 255, 0.9);
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: left 0.16s ease;
+  }
+  .mc-pin-lbl {
+    position: absolute;
+    top: -22px;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 800;
+    background: #0b101b;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 0 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: left 0.16s ease;
+  }
+  .mc-result {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .mc-kpi {
+    background: rgba(8, 13, 23, 0.72);
+    border: 1px solid rgba(71, 85, 105, 0.48);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .mc-kpi .k { font-size: 11.5px; color: var(--muted); }
+  .mc-kpi .v { font-size: 19px; font-weight: 800; margin-top: 2px; }
+  .mc-kpi .s { font-size: 11.2px; color: #cbd5e1; margin-top: 2px; }
+  .mc-note {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: rgba(8, 13, 23, 0.62);
+    border-left: 3px solid #facc15;
+    font-size: 12.2px;
+    color: #e2e8f0;
+  }
+  .rb-guarantee {
+    width: 100%;
+    font-size: 11.4px;
+    font-weight: 700;
+    color: #fef08a;
+    background: rgba(168, 108, 0, 0.22);
+    border: 1px solid rgba(250, 204, 21, 0.42);
+    border-radius: 7px;
+    padding: 4px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .rb-guarantee span.muted-hint {
+    font-weight: 500;
+    color: #cbd5e1;
+    font-size: 10.8px;
+  }
+  .mc-verdict {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--border);
+    background: rgba(8, 13, 23, 0.72);
+  }
+  .mc-verdict.v-safe-gold { background: rgba(168, 108, 0, 0.25); border-color: #facc15; color: #fef08a; }
+  .mc-verdict.v-risk { background: rgba(245, 158, 11, 0.16); border-color: #f59e0b; color: #fde68a; }
+  .mc-verdict.v-safe-plain { background: rgba(47, 125, 69, 0.24); border-color: #5eead4; color: #99f6e4; }
+  .mc-verdict.v-safe-grey { background: rgba(107, 112, 128, 0.24); border-color: #94a3b8; color: #e2e8f0; }
+  .rb-compact-line {
+    font-size: 11.3px;
+    color: #cbd5e1;
+    width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Noto Sans Thai", monospace;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .rb-compact-line .c-grey { color: #cbd5e1; }
+  .rb-compact-line .c-plain { color: #5eead4; font-weight: 700; }
+  .rb-compact-line .c-gold { color: #ffd166; font-weight: 700; }
+  @media (max-width: 780px) {
+    .mc-inputs { grid-template-columns: 1fr 1fr; }
+    .mc-inputs > :first-child { grid-column: 1 / -1; }
+  }
+  .rune-head-info { flex: 1; min-width: 0; }
+  .rune-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .rune-en { font-size: 11.5px; color: #94a3b8; }
+  .rune-who {
+    font-size: 12px;
+    color: #cbd5e1;
+    background: rgba(11, 16, 27, 0.45);
+    border: 1px solid rgba(42, 57, 88, 0.65);
+    border-radius: 8px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .rune-who b { color: #e2e8f0; }
+  .rune-tier-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .rune-tier-box .tier {
+    text-align: left;
+    padding: 7px 8px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+  }
+  .rune-tier-box .tier:hover {
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+  }
+  .rune-tier-box .tier .lbl { font-weight: 700; margin-bottom: 2px; }
+  .rune-tier-box .tier .val { font-size: 11.8px; font-weight: 600; color: #e2e8f0; }
+  .rune-border-mini {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(8, 13, 23, 0.62);
+    border: 1px solid rgba(71, 85, 105, 0.42);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+  }
+  .rb-pills { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .rune-src {
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed rgba(71, 85, 105, 0.45);
+    padding-top: 7px;
+  }
+  .rune-toolbar-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background: rgba(18, 26, 43, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .rune-count-label {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-left: auto;
+  }
+
+  /* ── Border-Color Breakdown & Calculator ── */
+  .border-bar {
+    display: flex;
+    width: 100%;
+    height: 30px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    margin: 10px 0 6px;
+  }
+  .bb-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #0b101b;
+    white-space: nowrap;
+  }
+  .bb-grey { width: 71.43%; background: linear-gradient(90deg, #6b7080, #94a3b8); color: #0f172a; }
+  .bb-plain { width: 14.29%; background: linear-gradient(90deg, #2f7d45, #5eead4); color: #052e16; }
+  .bb-gold { width: 14.28%; background: linear-gradient(90deg, #a86c00, #ffd166); color: #2b1800; }
+  .bb-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .border-tier-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .bt-card {
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    background: rgba(11, 16, 27, 0.72);
+  }
+  .bt-card .bt-name { font-size: 16px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .bt-card .bt-cond { font-size: 12px; color: #e2e8f0; margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .bt-card .bt-odds { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+
+  .bcalc-shell {
+    display: grid;
+    grid-template-columns: minmax(290px, 1.05fr) minmax(300px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .bcalc-preview {
+    border-radius: 14px;
+    padding: 18px;
+    border: 3px solid var(--border);
+    background: rgba(11, 16, 27, 0.85);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .bp-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .bp-grade-big {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .bp-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .bp-stat {
+    background: rgba(8, 13, 23, 0.65);
+    border: 1px solid rgba(71, 85, 105, 0.45);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .bp-stat .k { font-size: 11px; color: var(--muted); }
+  .bp-stat .v { font-size: 16px; font-weight: 800; color: #f8fafc; }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .preset-btn {
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: rgba(11, 16, 27, 0.8);
+    color: #cbd5e1;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .preset-btn:hover { border-color: #60a5fa; color: #fff; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: #c084fc;
+    cursor: pointer;
+  }
+  .tr-click { cursor: pointer; transition: background 0.12s ease; }
+  .tr-click:hover { background: rgba(99, 102, 241, 0.14); }
+  .tr-active { background: rgba(192, 132, 252, 0.16); }
+
+  /* ── Sections & Tables ── */
+  .section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .section h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(42, 57, 88, 0.75);
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    color: #cbd5e1;
+    background: rgba(11, 16, 27, 0.55);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  td.c, th.c { text-align: center; }
+  .ok { color: #34d399; font-weight: 800; }
+  .no { color: #475569; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .calc-out {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .kpi {
+    background: rgba(11, 16, 27, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .k { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-size: 22px; font-weight: 800; color: #fde047; margin-top: 2px; }
+  .kpi .s { font-size: 11.5px; color: #94a3b8; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .info-box {
+    background: rgba(11, 16, 27, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .info-box b { color: #fde047; }
+
+  /* ── Quick Search Modal ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(4, 7, 13, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 72px 16px 24px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 640px;
+    background: var(--panel);
+    border: 1px solid #4f6799;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .modal-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #60a5fa;
+    background: var(--bg);
+    color: #fff;
+    font-size: 14.5px;
+    outline: none;
+    font-family: inherit;
+  }
+  .modal-list {
+    margin-top: 10px;
+    max-height: 380px;
+    overflow-y: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: rgba(8, 13, 23, 0.8);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(42, 57, 88, 0.5);
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.92em;
+    background: rgba(15, 23, 42, 0.65);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #e2e8f0;
+  }
+
+  @media (max-width: 860px) {
+    .bcalc-shell { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid, .rune-grid { grid-template-columns: 1fr; }
+    header.view-header h1 { font-size: 20px; }
+    .hero { padding: 20px 16px; }
+    .rune-tier-box { grid-template-columns: 1fr; }
+    .rune-count-label { margin-left: 0; }
+  }
+  .item-search-wrap { position: relative; max-width: 720px; }
+  .item-search-input {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px 12px 42px; font-size: 14.5px; outline: none;
+  }
+  .item-search-input:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,0.16); }
+  .item-suggest {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+    background: #0d1424; border: 1px solid var(--border-hi); border-radius: 12px;
+    max-height: 390px; overflow-y: auto; z-index: 80;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.65); display: none;
+  }
+  .item-suggest.open { display: block; }
+  .item-suggest-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; cursor: pointer; border-bottom: 1px solid rgba(42,57,88,0.45);
+  }
+  .item-suggest-row:hover, .item-suggest-row.active { background: rgba(37,99,235,0.22); }
+  .item-suggest-row:last-child { border-bottom: none; }
+  .item-icon-sm {
+    width: 34px; height: 34px; border-radius: 8px; flex: none;
+    background: rgba(15,23,42,0.85); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .item-icon-sm img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+  .item-icon-lg {
+    width: 68px; height: 68px; border-radius: 12px; flex: none;
+    background: rgba(11,16,27,0.85); border: 1px solid rgba(251,191,36,0.45);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .item-icon-lg img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+  .item-detail-card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid rgba(251,191,36,0.45); border-radius: 14px; padding: 18px;
+    margin-bottom: 18px;
+  }
+  .drop-mon-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin-top: 12px;
+  }
+  .drop-mon-card {
+    background: rgba(11,16,27,0.68); border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .drop-mon-card.boss { border-color: rgba(250,204,21,0.5); background: rgba(113,63,18,0.18); }
+  .map-pill {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px;
+    padding: 3px 8px; border-radius: 6px;
+    background: rgba(30,41,59,0.9); border: 1px solid rgba(71,85,105,0.6); color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="เมนูหลัก">
+  <div class="topbar-inner">
+    <a class="brand" id="brandHome" href="#home">
+      <div class="brand-mark">🌙</div>
+      <div class="brand-text">
+        <b>Nightcamp Codex</b>
+        <span>ฐานข้อมูลออฟไลน์ · อ้างอิงตรงจาก game_db</span>
+      </div>
+    </a>
+    <div class="main-nav">
+      <button class="nav-btn active" data-view="home">🏠 หน้าหลัก</button>
+      <button class="nav-btn nav-flesh" data-view="flesh">🩸 แก่นโพรง</button>
+      <button class="nav-btn nav-runes" data-view="runes">🔮 รูน & ขอบสี</button>
+      <button class="nav-btn nav-skillrunes" data-view="skillrunes">⚔️ สกิล &amp; รูน</button>
+      <button class="nav-btn nav-fish" data-view="fishing">🎣 ตกปลา</button>
+      <button class="nav-btn nav-items" data-view="items">🎒 ไอเท็ม</button>
+      <button class="nav-search-btn" id="openSearchModal" title="ค้นหาด่วน (Ctrl+K)">
+        🔍 ค้นหา <span class="kbd">Ctrl+K</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ════════════════════ VIEW 1: HOME LANDING ════════════════════ -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-badge">⚡ ทำงานออฟไลน์ 100% · ไม่ต้องใช้เน็ต</div>
+      <h1>Nightcamp Codex Hub</h1>
+      <p>ศูนย์รวมคู่มืออ้างอิงตรงจากไฟล์เกมจริง: <strong>ฝังแก่นโพรง (<code>fl_core</code>)</strong>, <strong>รูนครบทั้ง 77 ชนิด (11 หมวดหมู่)</strong> พร้อมภาพ SVG เวกเตอร์คมชัด และ <strong>เครื่องคำนวณขอบสีรูน (ต่ำ / ปกติ / ทอง)</strong> จากสูตรทอยจริงของเกม</p>
+      <div class="hero-search-wrap">
+        <span class="hero-search-icon">🔎</span>
+        <input type="text" id="homeQuickSearch" class="hero-search" placeholder="ค้นหาด่วนทั้งแก่นโพรง & รูน เช่น แผลลึก, เลือดเดือด, split, รูนเจาะเกราะ, มือปืน...">
+        <div class="global-results" id="homeSearchResults"></div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="sk">🔮 รูนทั้งหมดในฐานข้อมูล</div>
+        <div class="sv" id="statTotalRunes">77</div>
+        <div class="ss">ครบทั้ง 3 ขั้น (I / II / III) + ไอคอน SVG</div>
+      </div>
+      <div class="stat-card">
+        <div class="sk">🗂️ หมวดหมู่รูน</div>
+        <div class="sv" id="statTotalCats">11</div>
+        <div class="ss">สกิลพื้นฐาน · ตีปกติ · โพรง · S2 · สายอาชีพ</div>
+      </div>
+      <div class="stat-card">
+        <div class="sk">🩸 ออฟชั่นแก่นโพรง (fl_core)</div>
+        <div class="sv" id="statTotalFlesh">9</div>
+        <div class="ss">อาวุธ (W) · ชุด/เกราะ (D) · ประดับ (A)</div>
+      </div>
+      <div class="stat-card">
+        <div class="sk">🎨 ระดับขอบสีรูน</div>
+        <div class="sv" style="color:var(--gold);">3 สี</div>
+        <div class="ss">ทอง 10% · ปกติ 15% · ต่ำ 75%</div>
+      </div>
+      <div class="stat-card">
+        <div class="sk">🎣 ปลา &amp; แมพตกปลา</div>
+        <div class="sv" style="color:#5eead4;" id="statTotalFish">27</div>
+        <div class="ss" id="statTotalSpots">29 แมพ · 7 ประเภทแหล่งน้ำ</div>
+      </div>
+      <div class="stat-card">
+        <div class="sk">🎒 ไอเท็ม &amp; จุดดรอป</div>
+        <div class="sv" style="color:#fbbf24;" id="statTotalItems">4,717</div>
+        <div class="ss" id="statTotalItemDrops">2,423 ชิ้นมีจุดดรอป</div>
+      </div>
+    </div>
+
+    <div class="hub-cards">
+      <div class="hub-card hc-flesh" data-go="flesh">
+        <div class="hc-icon">🩸</div>
+        <h3>ฝังแก่นโพรง (<code>fl_core</code>)</h3>
+        <p>รวมออฟชั่นโพรงเนื้อหนามครบ 9 แบบ แยกช่อง W / D / A ตัวกรองสกิล vs ตีปกติ ตารางเมทริกซ์ เครื่องคำนวณ <code>เลือดเดือด vs แผลแตก</code> และกติกาคราฟต์/ดรอป</p>
+        <div class="hc-meta">
+          <span class="badge b-atk">โจมตี 5</span>
+          <span class="badge b-def">ป้องกัน 4</span>
+          <span class="badge sc-both">s2tiers ×2 toggle</span>
+        </div>
+        <div class="hc-cta">เปิดคู่มือแก่นโพรง →</div>
+      </div>
+
+      <div class="hub-card hc-runes" data-go="runes">
+        <div class="hc-icon">🔮</div>
+        <h3>คู่มือรูนทั้งหมด (Runes)</h3>
+        <p>ค้นหาและกรองรูนครบทั้ง 11 หมวด แยกตามอาชีพที่ใส่ได้ ช่องที่ใส่ได้ ค่าขั้น I / II / III แหล่งดรอป/กล่อง และคำเตือนสำคัญเช่นออโต้ร่าย/รูนขัดกัน</p>
+        <div class="hc-meta" id="homeCatPreview"></div>
+        <div class="hc-cta">เปิดคลังรูนทั้งหมด →</div>
+      </div>
+
+      <div class="hub-card hc-border" data-go="borders">
+        <div class="hc-icon">🎯</div>
+        <h3>เช็กขอบสีตลาด &amp; คำนวณขอบสีรูน</h3>
+        <p>วางข้อความจากตลาดเช่น <code>ตีฝูงแรงขึ้นราว 6.2% (6–8.8%)</code> หรือใส่ค่า + ช่วง <code>(ต่ำสุด–สูงสุด)</code> เพื่อรู้ทันทีว่า <strong>เทา (ต่ำ) / เขียว (ปกติ) / ทอง</strong></p>
+        <div class="hc-meta">
+          <span class="badge b-gold">ทอง ≥ +5%</span>
+          <span class="badge b-plain">ปกติ 0%..+5%</span>
+          <span class="badge b-grey">ต่ำ &lt; 0%</span>
+        </div>
+        <div class="hc-cta">ไปที่เช็กขอบสีตลาด &amp; คำนวณ →</div>
+      </div>
+
+      <div class="hub-card hc-fish" data-go="fishing">
+        <div class="hc-icon">🎣</div>
+        <h3>คู่มือตกปลา (Fishing)</h3>
+        <p>รวมปลาจริง <strong>27 ชนิด</strong> + ของติดเบ็ด 3 ชนิด พร้อมรูปจริงจากเกม แมพตกปลาครบ <strong>29 แมพ</strong> (7 ประเภทน้ำ รวมบ่อลาวา) เปอร์เซ็นต์พื้นฐาน คันเบ็ด และการใช้งาน</p>
+        <div class="hc-meta">
+          <span class="badge b-rar-legend">เจ้าถิ่น 3</span>
+          <span class="badge b-rar-rare">หายาก 3</span>
+          <span class="badge b-elem">4 คันเบ็ด</span>
+        </div>
+        <div class="hc-cta" style="color:#5eead4;">เปิดคู่มือตกปลา →</div>
+      </div>
+
+      <div class="hub-card hc-items" data-go="items">
+        <div class="hc-icon">🎒</div>
+        <h3>ค้นหาไอเท็ม &amp; จุดดรอป</h3>
+        <p>พิมพ์ชื่อไอเท็มเพื่อดูรายการแนะนำพร้อมรูปจริง คลิกเลือกเพื่อเช็ก <strong>มอนสเตอร์ที่ดรอป</strong> เปอร์เซ็นต์ดรอป และ <strong>สถานที่/แมพที่มอนเกิด</strong></p>
+        <div class="hc-meta">
+          <span class="badge b-gold">รูปไอเท็มจริง</span>
+          <span class="badge b-atk">มอนสเตอร์ &amp; บอส</span>
+          <span class="badge sc-both">155 แมพ</span>
+        </div>
+        <div class="hc-cta" style="color:#fbbf24;">เปิดค้นหาไอเท็ม →</div>
+      </div>
+
+      <div class="hub-card hc-skillrunes" data-go="skillrunes">
+        <div class="hc-icon">⚔️</div>
+        <h3>เช็กรูนตามอาชีพ · คลาส · สกิล</h3>
+        <p>เลือก <strong>อาชีพ → คลาส → สกิล</strong> เพื่อดูรูนทั้งหมดที่สกิลนั้นใส่ได้จริง แยกหมวด <strong>ดาเมจหลัก / ดาเมจเสริม / บัฟ / อื่นๆ</strong> ครบทั้ง 112 รูน</p>
+        <div class="hc-meta">
+          <span class="badge b-def">7 อาชีพ · 51 คลาส</span>
+          <span class="badge b-atk">ดาเมจหลัก / เสริม</span>
+          <span class="badge b-plain">บัฟ &amp; อื่นๆ</span>
+        </div>
+        <div class="hc-cta" style="color:#7dd3fc;">เปิดคู่มือสกิล &amp; รูน →</div>
+      </div>
+    </div>
+
+    <div class="highlight-grid">
+      <div class="section" style="margin-bottom:0;">
+        <h2>🎨 สรุปเกณฑ์ขอบสีรูน (จริงจากโค้ดเกม)</h2>
+        <div class="border-bar" title="สัดส่วนช่วงทอย -25% ถึง +10% (กว้างรวม 35%)">
+          <div class="bb-seg bb-grey">ต่ำ (75%)</div>
+          <div class="bb-seg bb-plain">ปกติ (15%)</div>
+          <div class="bb-seg bb-gold">ทอง (10%)</div>
+        </div>
+        <div class="bb-axis">
+          <span>-25%</span>
+          <span>0% (ตัดปกติ)</span>
+          <span>+5% (ตัดทอง)</span>
+          <span>+10%</span>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;margin:10px 0 0;">
+          การทอยเป็น <strong>Piecewise Uniform 2 ช่วง</strong> (ค่าเฉลี่ย <code>-8.25%</code>): โอกาส 90% ลงช่วง <code>[-25%, +5%)</code> และโอกาสโชค 10% ลงช่วง <code>[+5%, +10%]</code> (ทอง) · ไม่มีขอบสีแดง/ม่วง/ฟ้าในโค้ดเกมสำหรับรูนสกิล
+        </p>
+      </div>
+
+      <div class="section" style="margin-bottom:0;">
+        <h2>💰 ค่าใช้จ่ายจัดการรูน &amp; แหล่งกล่อง</h2>
+        <div style="font-size:12.8px;color:#cbd5e1;display:flex;flex-direction:column;gap:6px;">
+          <div>• <b>รวมรูน 3→1:</b> ขั้น I→II <code>2,000</code> · ขั้น II→III <code>10,000</code> เหรียญ (โอกาส 10% ทอยใหม่ในช่วง <code>[เฉลี่ย, +10%]</code>)</div>
+          <div>• <b>ถอดรูน:</b> I <code>500</code> · II <code>2,000</code> · III <code>8,000</code> เหรียญ</div>
+          <div>• <b>รีโรลขั้น III (ป๋าหมูหริ่ง):</b> รูนขั้น III ×3 + <code>30,000</code> เหรียญ</div>
+          <div>• <b>กล่องรูนโพรง (<code>fl_runebox</code>):</b> เลนส์ตาเนื้อ ×3 + รูนขั้น I ×2 + <code>20,000</code> เหรียญ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ VIEW 2: FLESH CORE (100% PRESERVED) ════════════════════ -->
+  <section id="view-flesh" class="view">
+    <header class="view-header">
+      <div>
+        <h1>🩸 คู่มือฝังแก่นโพรง (<code>fl_core</code>)</h1>
+        <p>รวมออฟชั่นโพรงเนื้อหนามครบทั้ง 9 แบบ สำหรับ <strong>อาวุธ (W)</strong> · <strong>ชุด/เกราะ (D)</strong> · <strong>ประดับ (A)</strong> พร้อมค่าสุ่มจริงจากฐานข้อมูลเกม</p>
+      </div>
+      <div class="cost-pills">
+        <div class="pill">ค่าฝัง: <strong>แก่นโพรง ×1 + 20,000 เหรียญ</strong></div>
+        <div class="pill">คราฟต์แก่น: <strong>เขี้ยว ×1 + เลนส์ ×5 + 20,000</strong></div>
+        <div class="pill">เพดานสุ่ม: <strong>แบบหีบระดับปกติ (ถึงขั้นเทพ)</strong></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="slotTabs">
+        <button class="tab active" data-slot="ALL">ทั้งหมด (9)</button>
+        <button class="tab w" data-slot="W">⚔️ อาวุธ (5)</button>
+        <button class="tab d" data-slot="D">🛡️ ชุด/เกราะ (3)</button>
+        <button class="tab a" data-slot="A">💍 ประดับ (5)</button>
+      </div>
+      <div class="right-tools">
+        <select id="groupFilter">
+          <option value="ALL">ทุกสาย (โจมตี + ป้องกัน)</option>
+          <option value="atk">สายโจมตี (หัว)</option>
+          <option value="def">สายป้องกัน (หาง)</option>
+        </select>
+        <select id="scopeFilter">
+          <option value="ALL">ทุกการใช้งาน</option>
+          <option value="basic">ตีปกติเท่านั้น</option>
+          <option value="skill_ok">ใช้กับสกิลได้ / แผลทุกแหล่ง</option>
+          <option value="hit">เมื่อโดนมอนตี</option>
+        </select>
+        <input type="text" id="searchBox" placeholder="ค้นหา เช่น แผลลึก, คริ, ฟื้น HP...">
+        <label class="toggle-s2" title="Season 2 เก็บค่าในไฟล์เป็น x2 แล้วระบบ rowRule จะหารครึ่งกลับมาเป็นค่าจริง">
+          <input type="checkbox" id="showS2"> แสดงค่าดิบ s2tiers (×2)
+        </label>
+      </div>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+
+    <div class="section">
+      <h2>📊 ตารางสรุป: ออฟไหนฝังลงช่องไหนได้บ้าง</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ออฟชั่น</th>
+              <th>รหัส (ID)</th>
+              <th class="c">สาย</th>
+              <th class="c">สกิล / ตีปกติ</th>
+              <th class="c">⚔️ อาวุธ (W)</th>
+              <th class="c">🛡️ ชุด/เกราะ (D)</th>
+              <th class="c">💍 ประดับ (A)</th>
+              <th>ค่าระดับ III (เทพ)</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🧮 เครื่องคำนวณเทียบ <code>เลือดเดือด</code> vs <code>แผลแตก</code> &amp; <code>เลือดข้น</code></h2>
+      <div class="calc-grid">
+        <label class="field">ATK รวม (ฐาน + อาวุธ)
+          <input type="number" id="cAtk" value="360" min="1" step="10">
+        </label>
+        <label class="field">ชั้นแผลหนามเฉลี่ยบนมอน (0–12)
+          <input type="number" id="cStacks" value="10" min="0" max="12" step="1">
+        </label>
+        <label class="field">ระดับเลือดเดือด (`thornBoil`)
+          <select id="cBoil">
+            <option value="1.5">ระดับ I: 1.5% / ชั้น</option>
+            <option value="2">ระดับ II: 2.0% / ชั้น</option>
+            <option value="2.5">ระดับ III (ต่ำ): 2.5% / ชั้น</option>
+            <option value="3" selected>ระดับ III (เทพ): 3.0% / ชั้น</option>
+          </select>
+        </label>
+        <label class="field">ระดับแผลแตก (`thornBurst`)
+          <select id="cBurst">
+            <option value="150">ระดับ I: 150% ATK</option>
+            <option value="200">ระดับ II: 200% ATK</option>
+            <option value="250">ระดับ III (ต่ำ): 250% ATK</option>
+            <option value="350" selected>ระดับ III (เทพ): 350% ATK</option>
+          </select>
+        </label>
+        <label class="field">เลือดข้น (`thornLong` เพิ่มกี่วินาที)
+          <input type="number" id="cLong" value="0" min="0" max="12" step="1">
+        </label>
+      </div>
+      <div class="calc-out">
+        <div class="kpi">
+          <div class="k">โบนัสดาเมจจาก <code>เลือดเดือด</code> (ต่อฮิต)</div>
+          <div class="v" id="kBoil">+30.0%</div>
+          <div class="s" id="kBoilSub">คงแผลไว้บนมอนได้ตลอด ไม่ต้องเก็บใหม่</div>
+        </div>
+        <div class="kpi">
+          <div class="k">ดาเมจระเบิดจาก <code>แผลแตก</code> (เมื่อครบ 10 ชั้น)</div>
+          <div class="v" id="kBurst">1,260</div>
+          <div class="s">แตกแล้วเหลือแผล 3 ชั้น (ต้องสะสมอีก 7 ชั้น)</div>
+        </div>
+        <div class="kpi">
+          <div class="k">ระยะเวลาติดแผลหนามทั้งหมด</div>
+          <div class="v" id="kDur">4.0 วิ</div>
+          <div class="s" id="kTicks">ฐาน 4 วิ + เลือดข้น 0 วิ (ติ๊กทุก 0.5 วิ = 8 ครั้ง)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📌 กติกาสำคัญก่อนฝังแก่นโพรง</h2>
+      <div class="info-grid">
+        <div class="info-box">
+          <b>1. ฝังทับแถวได้ไหม?</b><br>
+          • ชิ้นที่แถวยังว่าง (&lt; 4 แถว) → <b>เพิ่มเป็นแถวใหม่</b><br>
+          • ชิ้นที่เต็ม 4 แถว → <b>ต้องเลือกแถวเดิมที่จะเปลี่ยน</b> (ทับแถวพิเศษ <code>◆</code> ไม่ได้)<br>
+          • เลือกเปลี่ยนเฉพาะชนิดออฟได้ตามช่อง <code>on: W / D / A</code>
+        </div>
+        <div class="info-box">
+          <b>2. อัตราดรอป <code>แก่นโพรง</code></b><br>
+          • มินิบอส (ราชาแมงเอ็น): ง่าย <b>10%</b> · ปกติ <b>20%</b> · ยาก <b>20%</b><br>
+          • บอส (เจ้าตะกละใต้ราก): ง่าย <b>0%</b> · ปกติ <b>30%</b> · ยาก <b>40%</b><br>
+          • หรือคราฟต์ที่ป๋าหมูหริ่ง: <code>เขี้ยวราชาแมงเอ็น ×1</code> + <code>เลนส์ตาเนื้อ ×5</code> + <code>20,000 เหรียญ</code>
+        </div>
+        <div class="info-box">
+          <b>3. โบนัสโพรง (นับเฉพาะของจากหีบดัน)</b><br>
+          • <b>2 ชิ้น</b>: แผลหนามซ้อนได้ <b>12 ชั้น</b> (ปกติ 10)<br>
+          • <b>3 ชิ้น</b>: มอนตายขณะมีแผล ส่งแผลครึ่งหนึ่งให้มอนใกล้สุด 2 ตัว<br>
+          • <b>4 ชิ้น (ต้องมีอาวุธ)</b>: มอนที่แผลเต็มรับดาเมจเรา <b>+15%</b> และสะท้อนแรงขึ้น <b>+2%/ชั้นแผล</b><br>
+          <span style="color:#94a3b8;font-size:11.8px;">* การฝังแก่นโพรงลงชุดอื่น (เช่น ตั๊กแตน) ได้แค่ออฟแถว ไม่ได้นับเป็นชิ้นโบนัสโพรง</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ VIEW 3: RUNES & BORDER CALCULATOR ════════════════════ -->
+  <section id="view-runes" class="view">
+    <header class="view-header rune-hdr">
+      <div>
+        <h1>🔮 คู่มือรูน &amp; คำนวณขอบสี</h1>
+        <p>รวมรูนทั้งหมด <strong>77 ชนิด</strong> จาก <strong>11 หมวดหมู่</strong> พร้อมภาพ SVG ประจำรูน ข้อมูลอาชีพ/ช่องที่ใส่ได้ และเครื่องคำนวณขอบสีจริง <strong>ต่ำ / ปกติ / ทอง</strong></p>
+      </div>
+      <div class="cost-pills">
+        <div class="pill">รวมขั้น: <strong>I→II 2,000 · II→III 10,000</strong></div>
+        <div class="pill">รีโรลขั้น III: <strong>30,000 เหรียญ</strong></div>
+        <button class="btn-ghost btn-gold" id="jumpToBorderCalc">🛒 เช็กขอบสีจากตลาด &amp; คำนวณ</button>
+      </div>
+    </header>
+
+    <div class="tabs" id="runeCatTabs" style="margin-bottom:12px;"></div>
+
+    <div class="rune-toolbar-secondary">
+      <select id="runeClassFilter">
+        <option value="ALL">ทุกอาชีพ</option>
+      </select>
+      <select id="runeSlotFilter">
+        <option value="ALL">ทุกช่องที่ใส่ได้</option>
+      </select>
+      <select id="runeRollFilter">
+        <option value="ALL">ทุกลักษณะการทอย</option>
+        <option value="hasRoll">มีค่าทอย / มีขอบสี</option>
+        <option value="fixed">ค่าคงที่ (ไม่มีขอบสี)</option>
+        <option value="drawbackOnly">ตัดสินสีจากข้อเสีย (qd)</option>
+        <option value="autoNo">ไม่ทริกเกอร์จากออโต้ร่าย</option>
+      </select>
+      <div class="tabs" id="runeTierToggle">
+        <button class="tab active" data-tier="3">ไฮไลต์ขั้น III</button>
+        <button class="tab" data-tier="2">II</button>
+        <button class="tab" data-tier="1">I</button>
+      </div>
+      <input type="text" id="runeSearchBox" placeholder="ค้นหารูน เช่น split, เจาะเกราะ, ดาวตก, มือปืน..." style="min-width:220px;flex:1;">
+      <span class="rune-count-label" id="runeCountLabel">แสดง 77 / 77 รูน</span>
+    </div>
+
+    <div class="rune-grid" id="runeCardsGrid"></div>
+
+    <!-- ── Border-Color Global Rules + Market Checker + Interactive Calculator ── -->
+    <div class="section" id="borderCalcSection">
+      <h2>🎯 เครื่องคำนวณขอบสีรูน (<code>ต่ำ / ปกติ / ทอง</code>)</h2>
+
+      <div class="market-checker" id="marketCheckerBox">
+        <h3>🛒 เช็กขอบสีจากตลาด <span class="badge b-plain" style="font-size:11px;">วางข้อความจากเกมได้เลย</span></h3>
+        <p style="margin:0 0 8px;font-size:12.6px;color:#cbd5e1;">
+          เห็นรายการในตลาดอย่าง <code>ตีฝูงแรงขึ้นราว 6.2% (6–8.8%)</code> แต่ไม่รู้ว่าเป็นขอบสีอะไร? วางข้อความเต็มลงช่องด้านล่าง หรือกรอก <strong>ค่าที่ได้</strong> กับช่วง <strong>(ต่ำสุด–สูงสุด)</strong> ระบบจะคำนวณเกณฑ์ตัดทั้ง 3 สีทันที
+        </p>
+        <div class="mc-inputs">
+          <label class="field">วางข้อความจากตลาด (ระบบแยกตัวเลขให้อัตโนมัติ)
+            <input type="text" id="mcPaste" value="ตีฝูงแรงขึ้นราว 6.2% (6–8.8%)" placeholder="เช่น ตีฝูงแรงขึ้นราว 6.2% (6–8.8%)">
+          </label>
+          <label class="field">ค่าที่ได้
+            <input type="number" id="mcVal" value="6.2" step="any">
+          </label>
+          <label class="field">ต่ำสุด (min / −25%)
+            <input type="number" id="mcLo" value="6" step="any">
+          </label>
+          <label class="field">สูงสุด (max / +10%)
+            <input type="number" id="mcHi" value="8.8" step="any">
+          </label>
+        </div>
+        <div class="mc-presets">
+          <span>ตัวอย่างเช็กไว (<strong>รูนกับดัก I: 6–8.8%</strong>):</span>
+          <button class="preset-btn mc-ex" data-line="ตีฝูงแรงขึ้นราว 6.2% (6–8.8%)">6.2%</button>
+          <button class="preset-btn mc-ex" data-line="ตีฝูงแรงขึ้นราว 6.9% (6–8.8%)">6.9%</button>
+          <button class="preset-btn mc-ex" data-line="ตีฝูงแรงขึ้นราว 7.8% (6–8.8%)">7.8%</button>
+          <button class="preset-btn mc-ex" data-line="ตีฝูงแรงขึ้นราว 8.0% (6–8.8%)" style="border-color:#2f7d45;color:#5eead4;">8.0% (ปกติ)</button>
+          <button class="preset-btn mc-ex" data-line="ตีฝูงแรงขึ้นราว 8.4% (6–8.8%)" style="border-color:#a86c00;color:#ffd166;">8.4% (ทอง)</button>
+        </div>
+        <div class="mc-bar-wrap">
+          <div class="mc-pin-lbl" id="mcPinLbl" style="left:7%;">6.2</div>
+          <div class="mc-pin" id="mcPin" style="left:7%;"></div>
+          <div class="mc-bar">
+            <div class="bb-seg bb-grey" id="mcBarGrey">ต่ำ (เทา)</div>
+            <div class="bb-seg bb-plain" id="mcBarPlain">ปกติ</div>
+            <div class="bb-seg bb-gold" id="mcBarGold">ทอง</div>
+          </div>
+          <div class="bb-axis" id="mcBarAxis">
+            <span>6</span><span>8 (ปกติ)</span><span>8.4 (ทอง)</span><span>8.8</span>
+          </div>
+        </div>
+        <div class="mc-result">
+          <div class="mc-kpi" id="mcKpiGrade">
+            <div class="k">ขอบสีของรายการนี้</div>
+            <div class="v" id="mcOutGrade">ต่ำ (เทา)</div>
+            <div class="s" id="mcOutOdds">โอกาสทอยได้สีนี้: 75%</div>
+          </div>
+          <div class="mc-kpi">
+            <div class="k">ค่าทอยจริง (q%)</div>
+            <div class="v" id="mcOutQ" style="color:#f8fafc;">-22.5%</div>
+            <div class="s" id="mcOutRange">ตำแหน่ง 7.1% ของช่วง</div>
+          </div>
+          <div class="mc-kpi">
+            <div class="k">ช่วงตัดทั้ง 3 สี (คำนวณตรงจากฐาน)</div>
+            <div class="v" style="font-size:13.5px;line-height:1.55;" id="mcOutCuts">—</div>
+            <div class="s" id="mcOutBase">ฐาน (0%) = 8</div>
+          </div>
+        </div>
+        <div class="mc-verdict v-safe-grey" id="mcVerdict">—</div>
+        <div class="mc-note" id="mcWarnRounding" style="display:none;border-left-color:#f59e0b;background:rgba(245,158,11,0.12);color:#fef3c7;"></div>
+        <div class="mc-note" id="mcNote">
+          <strong>ตัวอย่างจริง — รูนฟรอสต์ I +4.8% / กับดัก I (ช่วง 6.00%–8.80%, ฐาน 8.00%):</strong><br>
+          • เลข <strong><code>+4.8%</code> ข้างชื่อรูนคือค่าทอย <code>q</code></strong> (เกมซ่อนเมื่อติดลบ และแสดงเฉพาะ <code>q ≥ 0%</code>) · ตัวอย่าง <code>8 × (1 + 0.048) = 8.384%</code> ซึ่งเกมปัดเป็นทศนิยม 1 ตำแหน่งแสดง <strong><code>8.4%</code></strong> แต่ <code>rollGrade()</code> เช็กค่าดิบ <code>q = +4.8% &lt; +5%</code> จึงยังเป็นป้ายเขียว <strong><code>ปกติ</code></strong>!<br>
+          • <strong>ขอบเขตจริง:</strong> <code>ต่ำ (เทา)</code> = <strong>6.00%–7.99%</strong> · <code>ปกติ (เขียว)</code> = <strong>8.00%–8.39%</strong> · <code>ทอง</code> = <strong>8.40%–8.80%</strong><br>
+          <span style="color:#cbd5e1;font-size:11.6px;">* กรอบสีเหลืองรอบไอคอนในหน้าต่างรายละเอียดรูนเป็นแค่กรอบเลือก (ไม่ใช่สีเกรด) — ดูสีเกรดจริงจากป้ายข้อความ <code>ปกติ</code> / <code>ทอง</code></span>
+        </div>
+      </div>
+
+      <div class="info-box" style="margin-bottom:14px;">
+        <b>สูตรทอยจริงจากโค้ดเกม (<code>bl_runes.js</code>):</b><br>
+        <code id="bcFormulaText">—</code>
+        <p style="margin:6px 0 0;color:#cbd5e1;font-size:12.6px;" id="bcDistNote"></p>
+        <p style="margin:6px 0 0;color:#fde68a;font-size:12.2px;">
+          💡 <b>ความหมายเลข <code>+X.X%</code> ในชื่อรูน:</b> คือค่าทอย <code>q</code> (ช่วง <code>−25%..+10%</code>) ในหน้าตลาดอาจไม่เห็นเลขนี้ จึงควรเทียบจากช่วง <code>(ต่ำสุด–สูงสุด)</code> และเผื่อกรณีเกมปัดเศษทศนิยม 1 ตำแหน่ง (เช่น <code>8.384%</code> ปัดแสดง <code>8.4%</code> แต่ยังเป็น <b>ปกติ</b> เพราะ <code>q = +4.8% &lt; +5%</code>)
+        </p>
+      </div>
+
+      <div class="border-bar" title="สัดส่วนช่วงทอย -25% ถึง +10% (กว้างรวม 35%)">
+        <div class="bb-seg bb-grey">ต่ำ: -25% ถึง &lt; 0% (โอกาส 75%)</div>
+        <div class="bb-seg bb-plain">ปกติ (15%)</div>
+        <div class="bb-seg bb-gold">ทอง (10%)</div>
+      </div>
+      <div class="bb-axis">
+        <span>-25% (ต่ำสุด)</span>
+        <span>-8.25% (ค่าเฉลี่ย)</span>
+        <span>0% (ตัดปกติ)</span>
+        <span>+5% (ตัดทอง)</span>
+        <span>+10% (สูงสุด)</span>
+      </div>
+
+      <div class="border-tier-cards" id="bcTierCards"></div>
+
+      <div class="bcalc-shell" style="margin-top:16px;">
+        <div class="info-box" style="display:flex;flex-direction:column;gap:11px;">
+          <div style="font-size:15px;font-weight:800;color:#f8fafc;">🧮 ทดสอบค่าที่ทอยได้จริง</div>
+          <label class="field">เลือกรูน (ทั้งหมด 77 ชนิด)
+            <select id="bcRuneSelect"></select>
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label class="field">ขั้นรูน (Tier)
+              <select id="bcTierSelect">
+                <option value="1">ขั้น I</option>
+                <option value="2">ขั้น II</option>
+                <option value="3" selected>ขั้น III</option>
+              </select>
+            </label>
+            <label class="field">ฟิลด์ที่ใช้คำนวณ
+              <select id="bcFieldSelect"></select>
+            </label>
+          </div>
+          <label class="field">
+            <span>กรอกค่าที่ทอยได้ (<span id="bcUnitHint">—</span>)</span>
+            <input type="number" id="bcValueInput" step="any">
+          </label>
+          <div>
+            <input type="range" id="bcRangeSlider" min="0" max="100" step="0.1" value="50">
+            <div class="preset-row">
+              <button class="preset-btn" data-q="-0.25">ต่ำสุด (-25%)</button>
+              <button class="preset-btn" data-q="-0.0825">ค่าเฉลี่ย (-8.25%)</button>
+              <button class="preset-btn" data-q="0">ตัดปกติ (0%)</button>
+              <button class="preset-btn" data-q="0.05" style="border-color:#a86c00;color:#ffd166;">ตัดทอง (+5%)</button>
+              <button class="preset-btn" data-q="0.10" style="border-color:#fde047;color:#fef08a;">สูงสุด (+10%)</button>
+            </div>
+          </div>
+          <div id="bcSpecialNote" style="font-size:12px;color:#fcd34d;display:none;"></div>
+        </div>
+
+        <div class="bcalc-preview" id="bcPreviewCard">
+          <div class="bp-top">
+            <div class="rune-art" id="bcPreviewArt"></div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:12px;color:var(--muted);" id="bcPreviewMeta">—</div>
+              <div class="bp-grade-big" id="bcPreviewGrade">—</div>
+              <div style="font-size:12.5px;color:#e2e8f0;" id="bcPreviewOdds">—</div>
+            </div>
+          </div>
+          <div class="bp-stats">
+            <div class="bp-stat">
+              <div class="k">ค่าทอยจริง (q%)</div>
+              <div class="v" id="bcStatQ">—</div>
+            </div>
+            <div class="bp-stat">
+              <div class="k">ตำแหน่งในช่วง min–max</div>
+              <div class="v" id="bcStatRangePct">—</div>
+            </div>
+            <div class="bp-stat">
+              <div class="k">ขาดอีกเท่าไรจะถึง <span style="color:var(--gold);">ทอง (+5%)</span></div>
+              <div class="v" id="bcStatToGold" style="color:var(--gold);">—</div>
+            </div>
+            <div class="bp-stat">
+              <div class="k">ขาดอีกเท่าไรจะถึง สูงสุด (+10%)</div>
+              <div class="v" id="bcStatToMax" style="color:#93c5fd;">—</div>
+            </div>
+          </div>
+          <div id="bcPreviewRanges" style="margin-top:11px;font-size:12.2px;color:#cbd5e1;background:rgba(8,13,23,0.55);border-radius:9px;padding:9px 11px;"></div>
+        </div>
+      </div>
+
+      <div class="info-grid" style="margin-top:14px;" id="bcRuleNotes"></div>
+    </div>
+
+    <!-- ── Per-Rune Threshold Table ── -->
+    <div class="section">
+      <h2>
+        <span>📋 ตารางเกณฑ์ขอบสีรายรูน (ต่ำ / ปกติ / ทอง / สูงสุด)</span>
+      </h2>
+      <div class="right-tools" style="margin-bottom:12px;">
+        <select id="btCatFilter">
+          <option value="ALL">ทุกหมวด (77)</option>
+        </select>
+        <select id="btTierFilter">
+          <option value="1">ขั้น I</option>
+          <option value="2">ขั้น II</option>
+          <option value="3" selected>ขั้น III</option>
+        </select>
+        <input type="text" id="btSearch" placeholder="กรองตารางรูน...">
+        <span style="font-size:12px;color:var(--muted);">* กดที่แถวเพื่อส่งเข้าเครื่องคำนวณด้านบน</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>รูน</th>
+              <th>หมวด</th>
+              <th>ฟิลด์ตัดสินสี</th>
+              <th class="c" style="color:#cbd5e1;">ต่ำ (-25%..0%)</th>
+              <th class="c" style="color:#5eead4;">ปกติ (0%..+5%)</th>
+              <th class="c" style="color:#ffd166;">ทอง (+5%..+10%)</th>
+              <th class="c" style="color:#fef08a;">การันตีทอง (ตลาด)</th>
+              <th class="c">ฐาน (0%)</th>
+            </tr>
+          </thead>
+          <tbody id="borderTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ VIEW 4: FISHING (ตกปลา) ════════════════════ -->
+  <section id="view-fishing" class="view">
+    <header class="view-header fish-hdr">
+      <div>
+        <h1>🎣 คู่มือตกปลา (Fishing)</h1>
+        <p>รวมปลาและของติดเบ็ดครบ <strong>30 รายการ</strong> (ปลาจริง 27 ชนิด + 3 ของติดเบ็ด) จาก <strong>29 แมพ</strong> · <strong>7 ประเภทแหล่งน้ำ</strong> พร้อมรูปจริงจากเกม</p>
+      </div>
+      <div class="cost-pills">
+        <div class="pill">ครูตกปลา: <strong>ตานาก (ฟาร์มหิ่งห้อย)</strong></div>
+        <div class="pill">เลเวลสูงสุด: <strong>Lv 30</strong></div>
+        <div class="pill">บ่อลาวา: <strong>คันเบ็ดเงินจันทร์ (ขั้น 3+)</strong></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="fishModeTabs">
+        <button class="tab active" data-fmode="fish">🐟 แยกตามชนิดปลา (30)</button>
+        <button class="tab" data-fmode="spots">🗺️ แยกตามสถานที่ตกปลา (29 แมพ)</button>
+        <button class="tab" data-fmode="rods">🎣 คันเบ็ด &amp; ทิปส์ตกปลา</button>
+      </div>
+      <div class="right-tools" id="fishFilterBar">
+        <select id="fishWaterFilter">
+          <option value="ALL">ทุกประเภทแหล่งน้ำ (7)</option>
+        </select>
+        <select id="fishSpotFilter">
+          <option value="ALL">ทุกแมพตกปลา (29)</option>
+        </select>
+        <select id="fishRarityFilter">
+          <option value="ALL">ทุกระดับความหายาก</option>
+          <option value="common">ทั่วไป</option>
+          <option value="rare">หายาก</option>
+          <option value="legend">ปลาเจ้าถิ่น</option>
+          <option value="junk">ของติดเบ็ด</option>
+        </select>
+        <select id="fishTimeFilter">
+          <option value="ALL">ทุกเวลา</option>
+          <option value="ทุกเวลา">ตลอดวัน</option>
+          <option value="กลางวัน">กลางวัน</option>
+          <option value="กลางคืน">กลางคืน</option>
+        </select>
+        <input type="text" id="fishSearchBox" placeholder="ค้นหาปลา / ID / แมพ / การใช้งาน...">
+      </div>
+    </div>
+
+    <div id="fishSubFish" class="fish-subpanel active">
+      <div style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;" id="fishCountLabel">แสดง 30 / 30 รายการ</div>
+      <div class="rune-grid" id="fishCardsGrid"></div>
+    </div>
+
+    <div id="fishSubSpots" class="fish-subpanel">
+      <div style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;" id="spotCountLabel">แสดง 29 / 29 แมพ</div>
+      <div class="rune-grid" id="spotCardsGrid"></div>
+    </div>
+
+    <div id="fishSubRods" class="fish-subpanel">
+      <div class="section">
+        <h2>🎣 คันเบ็ดทั้งหมด &amp; วัสดุอัปเกรด</h2>
+        <div class="rod-grid" id="fishRodsGrid"></div>
+      </div>
+      <div class="section">
+        <h2>⭐ โบนัสตามเลเวลสกิลตกปลา</h2>
+        <div class="info-grid" id="fishPerksGrid"></div>
+      </div>
+      <div class="section">
+        <h2>💡 ทิปส์ &amp; กติกาตกปลาที่ควรรู้</h2>
+        <div class="info-box" id="fishNotesBox" style="line-height:1.75;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ VIEW 5: ITEMS & DROPS ════════════════════ -->
+  <section id="view-items" class="view">
+    <header class="view-header" style="background:linear-gradient(135deg, rgba(180,83,9,0.42), rgba(19,27,44,0.94));border-color:rgba(251,191,36,0.35);">
+      <div>
+        <h1>🎒 ค้นหาไอเท็ม &amp; จุดดรอปมอนสเตอร์</h1>
+        <p>พิมพ์ชื่อไอเท็มหรือ ID เพื่อเลือกจากรายการแนะนำพร้อมรูปภาพ แล้วดู <strong>มอนสเตอร์ที่ดรอป</strong> และ <strong>สถานที่เกิดของมอนตัวนั้น</strong></p>
+      </div>
+      <div class="cost-pills">
+        <div class="pill">ไอเท็มทั้งหมด: <strong id="itemHeaderTotal">4,717</strong></div>
+        <div class="pill">มีข้อมูลดรอป: <strong id="itemHeaderDrops">2,423</strong></div>
+        <div class="pill">มอนสเตอร์: <strong id="itemHeaderMons">560</strong></div>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="controls" style="margin-bottom:10px;">
+        <div class="item-search-wrap" style="flex:1;min-width:260px;">
+          <span class="hero-search-icon" style="left:13px;">🔎</span>
+          <input type="text" id="itemSearchInput" class="item-search-input" autocomplete="off" placeholder="พิมพ์ชื่อไอเท็ม เช่น เจลใบไม้, เลนส์ตาเนื้อ, ปืนพกคู่ช่างเอก, หินออฟ...">
+          <div class="item-suggest" id="itemSuggest"></div>
+        </div>
+        <div class="right-tools">
+          <select id="itemCatFilter">
+            <option value="ALL">ทุกประเภท</option>
+            <option value="HAS_DROP">เฉพาะที่มีจุดดรอปจากมอน</option>
+            <option value="weapon">อาวุธ / โล่</option>
+            <option value="armor">ชุด / หมวก / ประดับ</option>
+            <option value="mat">วัสดุ / ไอเท็มอื่นๆ</option>
+          </select>
+          <button class="btn-ghost" id="itemClearBtn">ล้างคำค้น</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">* พิมพ์เพื่อดูรายการคำค้นพร้อมรูปไอเท็มอัตโนมัติ แล้วคลิกเลือกรายการที่ต้องการ (กด ↑ ↓ และ Enter ได้)</div>
+    </div>
+
+    <div id="itemDetailBox"></div>
+
+    <div class="section">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;" id="itemListTitle">📦 รายการไอเท็ม (แสดงสูงสุด 60 รายการแรก)</h2>
+        <span style="font-size:12px;color:var(--muted);" id="itemListCount"></span>
+      </div>
+      <div class="grid" id="itemQuickGrid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));margin-bottom:0;"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ VIEW 6: SKILL & RUNE COMPATIBILITY ════════════════════ -->
+  <section id="view-skillrunes" class="view">
+    <header class="view-header sr-hdr">
+      <div>
+        <h1>⚔️ เช็กรูนตามอาชีพ · คลาส · สกิล</h1>
+        <p>เลือก <strong>อาชีพ → คลาส → สกิล</strong> เพื่อดูว่ารูนใดบ้างที่ใส่ในสกิลนั้นได้จริง (อ้างอิงกฎ <code>bl_runes.js</code> + <code>NG_RUNES</code> ครบทั้ง <strong id="srHeaderRunes">112</strong> รูน)</p>
+      </div>
+      <div class="cost-pills">
+        <div class="pill">แยกหมวด: <strong>ดาเมจหลัก · ดาเมจเสริม · บัฟ · อื่นๆ</strong></div>
+      </div>
+    </header>
+
+    <div class="sr-steps">
+      <div class="sr-step-card">
+        <div class="sr-step-title"><span>1️⃣ เลือกอาชีพ</span><span id="srProfCount" style="color:var(--muted);font-weight:600;font-size:11px;"></span></div>
+        <div class="sr-chip-list" id="srProfList"></div>
+      </div>
+      <div class="sr-step-card">
+        <div class="sr-step-title"><span>2️⃣ เลือกคลาส</span><span id="srClassCount" style="color:var(--muted);font-weight:600;font-size:11px;"></span></div>
+        <div class="sr-chip-list" id="srClassList"></div>
+      </div>
+      <div class="sr-step-card">
+        <div class="sr-step-title">
+          <span>3️⃣ เลือกสกิล</span>
+          <label style="font-size:11px;font-weight:500;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="srIncludeParent" checked> รวมสกิลคลาสก่อนหน้า
+          </label>
+        </div>
+        <div class="sr-chip-list" id="srSkillList"></div>
+      </div>
+    </div>
+
+    <div class="sr-summary" id="srSkillSummary"></div>
+
+    <div class="rune-toolbar-secondary" style="margin-bottom:14px;">
+      <div class="tabs" id="srGroupTabs">
+        <button class="tab active" data-srgrp="ALL">ทั้งหมด</button>
+        <button class="tab" data-srgrp="main_dmg">💥 ดาเมจหลัก</button>
+        <button class="tab" data-srgrp="sub_dmg">⚡ ดาเมจเสริม</button>
+        <button class="tab" data-srgrp="buff">🛡️ บัฟ &amp; ป้องกัน</button>
+        <button class="tab" data-srgrp="other">🔧 อื่นๆ</button>
+      </div>
+      <div class="tabs" id="srTierTabs">
+        <button class="tab" data-srtier="1">ขั้น I</button>
+        <button class="tab" data-srtier="2">ขั้น II</button>
+        <button class="tab active" data-srtier="3">ขั้น III</button>
+      </div>
+      <input type="text" id="srSearchBox" placeholder="กรองชื่อรูนหรือความสามารถ..." style="min-width:200px;flex:1;">
+      <span class="rune-count-label" id="srMatchCount"></span>
+    </div>
+
+    <div id="srRuneResults"></div>
+  </section>
+
+  <footer>
+    อ้างอิงข้อมูลตรงจากฐานข้อมูลเกม: <code>game_db/scripts/cas/22af8fd922ed.js</code> (fleshopts.js) · <code>d2acbe71412f.js</code> (dailydun_craft.js) · <code>10070fe45791.js</code> (bl_runes.js) · <code>39a78cdb81fe.js</code> (runepouch.js) · <code>bf7edec8ba40.js</code> (life_fish.js) · <code>data-runes.js</code> · <code>data-rune-borders.js</code> · <code>data-fishing.js</code>
+  </footer>
+</div>
+
+<!-- ── Quick Search Modal (Ctrl+K) ── -->
+<div class="modal-backdrop" id="searchModal">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <b style="font-size:14px;">🔍 ค้นหาด่วนทั้ง Nightcamp Codex</b>
+      <button class="btn-ghost" id="closeSearchModal" style="padding:4px 9px;">ESC</button>
+    </div>
+    <input type="text" id="modalSearchInput" class="modal-input" placeholder="พิมพ์ชื่อไทย, อังกฤษ, ID, อาชีพ, หรือเอฟเฟกต์...">
+    <div class="modal-list" id="modalSearchList"></div>
+  </div>
+</div>
+
+<script src="data-runes.js"></script>
+<script src="data-rune-borders.js"></script>
+<script src="data-fishing.js"></script>
+<script src="data-items.js"></script>
+<script src="data-skill-runes.js"></script>
+<script>
+/* ════════════════════════════════════════════════════════════
+   1. ORIGINAL FLESH CORE (fl_core) DATA & LOGIC — 100% PRESERVED
+   ════════════════════════════════════════════════════════════ */
+const OPTS = [
+  {
+    id: 'thornIn', th: 'ฝังหนาม', g: 'atk', on: 'WA',
+    scope: 'basic', scopeLabel: '⚡ ตีปกติเท่านั้น', scopeCls: 'sc-basic',
+    desc: 'ตีติดแผลหนาม (ใช้เฉพาะตีปกติ — สกิลทั่วไปไม่แปะแผล)',
+    tiers: [[8, 10], [12, 14], [16, 20]],
+    fmt: (v) => v + '%',
+    tip: 'จำเป็นมากสำหรับอาวุธทั่วไป (ที่ไม่มีฝังหนามติดตัว) ยิ่ง ASPD ไว/ฮิตตีปกติเยอะยิ่งติดเต็มเร็ว · หากเป็นสายสกิลเวทและอยากให้สกิลแปะแผลหนาม ต้องใช้พาสซีฟชุดเวทเนื้อหนาม (thornSkill)'
+  },
+  {
+    id: 'thornDeep', th: 'แผลลึก', g: 'atk', on: 'W',
+    scope: 'all', scopeLabel: '✨ แผลทุกแหล่ง (รวมสกิล)', scopeCls: 'sc-all',
+    desc: 'แผลหนามแรงขึ้น (เพิ่มความแรงติ๊ก DoT จากแผลทุกแหล่ง)',
+    tiers: [[15, 20], [25, 30], [35, 50]],
+    fmt: (v) => '+' + v + '%',
+    tip: 'ส่งผลกับแผลหนามทุกชนิด ไม่ว่าจะแปะจากการตีปกติ, สกิลเวท (thornSkill), หรือหนามตอบ เหมาะกับบิลด์ที่เลี้ยงแผลครบ 10–12 ชั้นไว้ตลอด'
+  },
+  {
+    id: 'thornCrit', th: 'กรีดซ้ำ', g: 'atk', on: 'WA',
+    scope: 'basic', scopeLabel: '⚡ คริจากตีปกติ', scopeCls: 'sc-basic',
+    desc: 'คริติคอลติดแผลเพิ่ม (ช่วยซ้อนชั้นเมื่อตีปกติติดคริ)',
+    tiers: [[1, 1], [1, 1], [2, 2]],
+    fmt: (v) => '+' + v + ' ชั้น',
+    tip: 'ตัวช่วยเร่ง Stack อันดับ 1 สำหรับสายตีปกติคริสูง (CRI 80–100%) ใส่ทั้งอาวุธและประดับช่วยซ้อนแผลไวมาก · *หมายเหตุ: ไม่ทำงานกับสกิลทั่วไป (พาสซีฟ thornCritOn ในชุดก็ระบุว่าเป็น basic crit)'
+  },
+  {
+    id: 'thornBoil', th: 'เลือดเดือด', g: 'atk', on: 'W',
+    scope: 'both', scopeLabel: '✅ ตีปกติ + สกิล', scopeCls: 'sc-both',
+    desc: 'แรงขึ้นต่อชั้นแผลบนเป้า (คูณดาเมจของเราเมื่อตีมอนที่ติดแผล)',
+    tiers: [[15, 15], [20, 20], [25, 30]],
+    fmt: (v) => (v / 10).toFixed(1).replace(/\.0$/, '') + '%/ชั้น',
+    tip: 'ดีมากเวลาสู้บอสยาวๆ ทั้งสายตีปกติและสายสกิล คู่กับโบนัสโพรง 2 ชิ้น (12 ชั้น × 3% = +36% ดาเมจ) ขอแค่มอนมีแผลหนามอยู่'
+  },
+  {
+    id: 'thornBurst', th: 'แผลแตก', g: 'atk', on: 'W',
+    scope: 'all', scopeLabel: '✨ ครบ 10 ชั้นแตกทุกแหล่ง', scopeCls: 'sc-all',
+    desc: 'แผลครบ 10 ชั้นแตกของ (ATK ฐาน + ATK อาวุธ)',
+    tiers: [[150, 150], [200, 200], [250, 350]],
+    fmt: (v) => v + '% ATK',
+    tip: 'ทำงานทันทีเมื่อแผลครบ 10 ชั้น ไม่ว่าชั้นที่ 10 จะเกิดจากการตีปกติ, สกิลเวท (thornSkill) หรือหนามตอบ แตกแล้วเหลือ 3 ชั้นให้เก็บใหม่'
+  },
+  {
+    id: 'thornShell', th: 'เปลือกหนาม', g: 'def', on: 'D',
+    scope: 'hit', scopeLabel: '🛡️ เมื่อโดนมอนตีประชิด', scopeCls: 'sc-hit',
+    desc: 'สะท้อนดาเมจประชิดกลับใส่มอนที่ตีเรา',
+    tiers: [[3, 4], [5, 6], [7, 9]],
+    fmt: (v) => v + '%',
+    tip: 'ไม่ขึ้นกับสกิลหรือตีปกติของเรา ทำงานเมื่อโดนมอนโจมตีประชิด ใช้คู่กับโบนัสโพรง 4 ชิ้นจะสะท้อนแรงขึ้น +2% ต่อชั้นแผล'
+  },
+  {
+    id: 'thornBack', th: 'หนามตอบ', g: 'def', on: 'DA',
+    scope: 'hit', scopeLabel: '🛡️ เมื่อโดนมอนตี', scopeCls: 'sc-hit',
+    desc: 'มอนที่ตีเราติดแผลหนามอัตโนมัติ',
+    tiers: [[1, 1], [1, 1], [2, 2]],
+    fmt: (v) => v + ' ชั้น',
+    tip: 'ช่วยแปะแผลให้มอนหมู่ที่รุมตีเราโดยอัตโนมัติ แม้เราจะไม่มีสกิล AOE กว้างๆ และยังช่วยเลี้ยง Stack ให้สายสกิลได้ด้วย'
+  },
+  {
+    id: 'thornDrink', th: 'ดื่มแผล', g: 'def', on: 'A',
+    scope: 'all', scopeLabel: '✨ แผลติ๊กทุกแหล่ง (0.5 วิ)', scopeCls: 'sc-all',
+    desc: 'แผลติ๊กฟื้น HP (ไม่ว่าแผลจะมาจากตีปกติ สกิล หรือหนามตอบ)',
+    tiers: [[2, 2], [3, 3], [4, 5]],
+    fmt: (v) => (v / 10).toFixed(1).replace(/\.0$/, '') + '%/ติ๊ก',
+    tip: 'ฟาร์มคนเดียวยืนระยะดีมาก ยิ่งมอนรอบตัวติดแผลหลายตัวยิ่งเด้ง HP ต่อเนื่องทุก 0.5 วิ'
+  },
+  {
+    id: 'thornLong', th: 'เลือดข้น', g: 'def', on: 'DA',
+    scope: 'all', scopeLabel: '✨ แผลทุกแหล่ง (รวมสกิล)', scopeCls: 'sc-all',
+    desc: 'แผลหนามนานขึ้น (ฐาน 4 วิ — ยืดเวลาแผลทุกแหล่ง)',
+    tiers: [[1, 1], [1, 2], [2, 3]],
+    fmt: (v) => '+' + v + ' วิ',
+    tip: 'ช่วยให้แผลไม่หลุดเวลามอนเดินหนี หรือต้องหลบสกิลบอส ใช้ได้กับแผลที่เกิดทั้งจากตีปกติ สกิลเวท และหนามตอบ'
+  }
+];
+
+let curSlot = 'ALL';
+
+function fmtRange(pair, fmt, mul) {
+  const a = pair[0] * mul, b = pair[1] * mul;
+  return a === b ? fmt(a) : fmt(a).replace(/[^\d.]+$/, '') + '–' + fmt(b);
+}
+
+function slotTags(on) {
+  const arr = [];
+  if (on.includes('W')) arr.push('<span class="slot-tag st-w">⚔️ อาวุธ</span>');
+  if (on.includes('D')) arr.push('<span class="slot-tag st-d">🛡️ ชุด/เกราะ</span>');
+  if (on.includes('A')) arr.push('<span class="slot-tag st-a">💍 ประดับ</span>');
+  return arr.join('');
+}
+
+function render() {
+  const gFilter = document.getElementById('groupFilter').value;
+  const sFilter = document.getElementById('scopeFilter').value;
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const mul = document.getElementById('showS2').checked ? 2 : 1;
+
+  const list = OPTS.filter(o => {
+    if (curSlot !== 'ALL' && !o.on.includes(curSlot)) return false;
+    if (gFilter !== 'ALL' && o.g !== gFilter) return false;
+    if (sFilter === 'basic' && o.scope !== 'basic') return false;
+    if (sFilter === 'skill_ok' && o.scope !== 'both' && o.scope !== 'all') return false;
+    if (sFilter === 'hit' && o.scope !== 'hit') return false;
+    if (q && !(o.th + ' ' + o.id + ' ' + o.desc + ' ' + o.tip + ' ' + o.scopeLabel).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const grid = document.getElementById('cardsGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:30px;">ไม่พบออฟชั่นที่ตรงกับตัวกรอง</div>';
+  } else {
+    grid.innerHTML = list.map(o => `
+      <div class="card ${o.g}">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">${o.th}</h3>
+            <div class="card-id">${o.id}</div>
+          </div>
+          <span class="badge ${o.g === 'atk' ? 'b-atk' : 'b-def'}">${o.g === 'atk' ? 'โจมตี (หัว)' : 'ป้องกัน (หาง)'}</span>
+        </div>
+        <div class="slots">${slotTags(o.on)} <span class="badge ${o.scopeCls}">${o.scopeLabel}</span></div>
+        <div class="effect-box">${o.desc}</div>
+        <div class="tiers">
+          <div class="tier t1"><span class="lbl">ระดับ I (ปกติ)</span><span class="val">${fmtRange(o.tiers[0], o.fmt, mul)}</span></div>
+          <div class="tier t2"><span class="lbl">ระดับ II (ดีมาก)</span><span class="val">${fmtRange(o.tiers[1], o.fmt, mul)}</span></div>
+          <div class="tier t3"><span class="lbl">ระดับ III (เทพ)</span><span class="val">${fmtRange(o.tiers[2], o.fmt, mul)}</span></div>
+        </div>
+        <div class="tip">${o.tip}</div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('matrixBody').innerHTML = OPTS.map(o => `
+    <tr>
+      <td><b>${o.th}</b></td>
+      <td style="font-family:monospace;color:#94a3b8;font-size:12px;">${o.id}</td>
+      <td class="c"><span class="badge ${o.g === 'atk' ? 'b-atk' : 'b-def'}">${o.g === 'atk' ? 'โจมตี' : 'ป้องกัน'}</span></td>
+      <td class="c"><span class="badge ${o.scopeCls}">${o.scopeLabel}</span></td>
+      <td class="c ${o.on.includes('W') ? 'ok' : 'no'}">${o.on.includes('W') ? '✔' : '—'}</td>
+      <td class="c ${o.on.includes('D') ? 'ok' : 'no'}">${o.on.includes('D') ? '✔' : '—'}</td>
+      <td class="c ${o.on.includes('A') ? 'ok' : 'no'}">${o.on.includes('A') ? '✔' : '—'}</td>
+      <td style="color:#facc15;font-weight:700;">${fmtRange(o.tiers[2], o.fmt, mul)}</td>
+    </tr>
+  `).join('');
+}
+
+function updateCalc() {
+  const atk = Math.max(0, Number(document.getElementById('cAtk').value) || 0);
+  const stacks = Math.max(0, Math.min(12, Number(document.getElementById('cStacks').value) || 0));
+  const boilPct = Number(document.getElementById('cBoil').value) || 0;
+  const burstPct = Number(document.getElementById('cBurst').value) || 0;
+  const addSec = Math.max(0, Number(document.getElementById('cLong').value) || 0);
+
+  const boilTotal = stacks * boilPct;
+  const burstDmg = Math.round(atk * burstPct / 100);
+  const dur = 4 + addSec;
+  const ticks = Math.floor(dur / 0.5);
+
+  document.getElementById('kBoil').textContent = '+' + boilTotal.toFixed(1).replace(/\.0$/, '') + '%';
+  document.getElementById('kBoilSub').textContent = `ที่ ${stacks} ชั้น × ${boilPct}% (คงแผลไว้บนมอนได้ตลอด)`;
+  document.getElementById('kBurst').textContent = burstDmg.toLocaleString('en-US');
+  document.getElementById('kDur').textContent = dur.toFixed(1).replace(/\.0$/, '') + ' วิ';
+  document.getElementById('kTicks').textContent = `ฐาน 4 วิ + เลือดข้น ${addSec} วิ (ติ๊กทุก 0.5 วิ = ${ticks} ครั้ง)`;
+}
+
+/* ════════════════════════════════════════════════════════════
+   2. VIEW ROUTING & NAVIGATION
+   ════════════════════════════════════════════════════════════ */
+function switchView(name, opts) {
+  const target = (name === 'flesh' || name === 'runes' || name === 'borders' || name === 'fishing' || name === 'items' || name === 'skillrunes') ? name : 'home';
+  const sectionView = target === 'borders' ? 'runes' : target;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + sectionView).classList.add('active');
+  document.querySelectorAll('.main-nav .nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === sectionView);
+  });
+  if (!opts || !opts.skipHash) {
+    try { history.replaceState(null, '', '#' + target); } catch (e) {}
+  }
+  if (target === 'borders') {
+    setTimeout(() => {
+      const el = document.getElementById('borderCalcSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  } else if (!opts || !opts.keepScroll) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+document.querySelectorAll('.main-nav .nav-btn').forEach(btn => {
+  btn.onclick = () => switchView(btn.dataset.view);
+});
+document.getElementById('brandHome').onclick = (e) => {
+  e.preventDefault();
+  switchView('home');
+};
+document.querySelectorAll('.hub-card[data-go]').forEach(card => {
+  card.onclick = () => switchView(card.dataset.go);
+});
+document.getElementById('jumpToBorderCalc').onclick = () => {
+  const el = document.getElementById('borderCalcSection');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+/* ════════════════════════════════════════════════════════════
+   3. OFFLINE INLINE SVG RUNE ARTWORK ENGINE
+   ════════════════════════════════════════════════════════════ */
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function runeGlyph(shape) {
+  const s = String(shape || 'star');
+  if (/split|spread|fan/.test(s)) return '<path d="M26 39V22M26 24L15 14M26 24L37 14M15 14h6M15 14v6M37 14h-6M37 14v6"/>';
+  if (/spear|lance|dagger/.test(s)) return '<path d="M15 37L37 15M37 15l-9 1M37 15l-1 9M19 33l-5 1M19 33l1 5"/>';
+  if (/ricochet|bounce|boomerang|pinball/.test(s)) return '<path d="M14 33L26 15l12 18M19 29c4-3 10-3 14 0"/><circle cx="38" cy="18" r="2.2"/>';
+  if (/wave|pulse|quake/.test(s)) return '<path d="M10 27c4-8 8 8 12 0s8 8 12 0 6-6 8-2"/>';
+  if (/expand|ring|ice-ring|whirlwind/.test(s)) return '<circle cx="26" cy="26" r="10"/><circle cx="26" cy="26" r="4.5"/><path d="M26 11v4M26 37v4M11 26h4M37 26h4"/>';
+  if (/target|crosshair|bullseye/.test(s)) return '<circle cx="26" cy="26" r="10"/><circle cx="26" cy="26" r="3"/><path d="M26 12v6M26 34v6M12 26h6M34 26h6"/>';
+  if (/vortex|shadow/.test(s)) return '<path d="M26 26c0-4 6-4 6 1 0 7-11 8-12-1-1-10 14-12 16-1"/>';
+  if (/burst|splash|shatter|flare|lava/.test(s)) return '<path d="M26 11l3 9 9-4-5 8 8 5-9 1 1 9-7-6-7 6 1-9-9-1 8-5-5-8 9 4z"/>';
+  if (/bolt|zap|lightning|storm/.test(s)) return '<path d="M29 11L16 28h9l-4 13 15-18h-9z"/>';
+  if (/fire|flame|meteor/.test(s)) return '<path d="M26 11c2 6 9 9 9 16a9 9 0 1 1-18 0c0-4 3-7 5-9 0 3 2 4 3 4-1-4 0-8 1-11z"/>';
+  if (/snow|crystal|blizzard/.test(s)) return '<path d="M26 11v30M13 18.5l26 15M39 18.5l-26 15M26 16l-3-2M26 16l3-2M26 36l-3 2M26 36l3 2"/>';
+  if (/shield|armor/.test(s)) return '<path d="M26 12l12 5v9c0 8-5 12-12 15-7-3-12-7-12-15v-9z"/>';
+  if (/heart|blood/.test(s)) return '<path d="M26 38s-12-7-12-16a7 7 0 0 1 12-4.5A7 7 0 0 1 38 22c0 9-12 16-12 16z"/>';
+  if (/moon/.test(s)) return '<path d="M31 13a13 13 0 1 0 5 23 11 11 0 1 1-5-23z"/>';
+  if (/skull/.test(s)) return '<path d="M17 25a9 9 0 1 1 18 0c0 4-2 6-4 7v4H21v-4c-2-1-4-3-4-7z"/><circle cx="22.5" cy="24" r="1.8"/><circle cx="29.5" cy="24" r="1.8"/>';
+  if (/fang|thorn|claw|slash|blade|shards|magic-break/.test(s)) return '<path d="M15 37L27 12l4 10 6-6-7 21M17 31l13-13"/>';
+  if (/drop|flask/.test(s)) return '<path d="M26 12c6 8 10 12 10 17a10 10 0 1 1-20 0c0-5 4-9 10-17z"/>';
+  if (/pistol|double-barrel|bullet|grenade|trap/.test(s)) return '<path d="M13 24h24v6H23l-3 8h-5l2-8h-4zM32 20h5"/>';
+  if (/clock|metronome|battery/.test(s)) return '<circle cx="26" cy="26" r="11"/><path d="M26 19v8l6 3"/>';
+  if (/hammer|anvil/.test(s)) return '<path d="M15 19h22v7H15zM26 26v13M20 39h12"/>';
+  if (/holy-cross/.test(s)) return '<path d="M26 12v28M16 22h20"/>';
+  if (/dash|kick/.test(s)) return '<path d="M12 22h18l-5-5M15 30h21l-5 5"/>';
+  if (/paw/.test(s)) return '<circle cx="26" cy="30" r="5"/><circle cx="18" cy="21" r="2.2"/><circle cx="23.5" cy="17" r="2.2"/><circle cx="29" cy="17" r="2.2"/><circle cx="34" cy="21" r="2.2"/>';
+  if (/seal/.test(s)) return '<circle cx="26" cy="26" r="12"/><path d="M26 14l7 21-18-13h22L19 35z"/>';
+  return '<path d="M26 11l4 10 11 1-8.5 7 2.8 11L26 34l-9.3 6 2.8-11L11 22l11-1z"/>';
+}
+
+function runeSvg(rune, borderHex) {
+  const color = (rune && rune.motif && rune.motif.color) || '#8ab4f8';
+  const shape = (rune && rune.motif && rune.motif.shape) || 'star';
+  const stroke = borderHex || color;
+  const uid = 'rg_' + String((rune && rune.id) || 'x').replace(/[^a-z0-9]/gi, '') + '_' + (borderHex ? 'b' : 'c');
+  return `<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="${uid}" cx="50%" cy="38%" r="65%">
+        <stop offset="0%" stop-color="${esc(color)}" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#0b101b" stop-opacity="0.95"/>
+      </radialGradient>
+    </defs>
+    <polygon points="26,3 46,14 46,38 26,49 6,38 6,14" fill="url(#${uid})" stroke="${esc(stroke)}" stroke-width="2.4" stroke-linejoin="round"/>
+    <polygon points="26,7 42,16 42,36 26,45 10,36 10,16" fill="none" stroke="${esc(color)}" stroke-opacity="0.35" stroke-width="1"/>
+    <g fill="none" stroke="${esc(color)}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px ${esc(color)}88);">
+      ${runeGlyph(shape)}
+    </g>
+  </svg>`;
+}
+
+function runeIconHtml(rune, borderHex) {
+  const svgFallback = runeSvg(rune, borderHex);
+  const url = rune && rune.iconUrl ? String(rune.iconUrl) : '';
+  if (!url) return svgFallback;
+  return `<img src="${esc(url)}" loading="lazy" alt="${esc(rune.th || rune.id)}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';"><span class="rune-svg-fb" style="display:none;width:100%;height:100%;">${svgFallback}</span>`;
+}
+
+/* ════════════════════════════════════════════════════════════
+   4. RUNES & BORDER-COLOR SYSTEM (data-runes.js + data-rune-borders.js)
+   ════════════════════════════════════════════════════════════ */
+const RDATA = window.NC_RUNE_DATA || { meta: {}, categories: [], classes: [], slots: [], runes: [] };
+const BDATA = window.NC_RUNE_BORDERS || { thresholds: { odds: { grey: 0.75, plain: 0.15, gold: 0.10 } }, tiers: [], perRuneOverrides: {}, helpers: {} };
+
+// Exact display forms verified directly from bl_runes.js ROLL_WORDS (lines 175-194)
+const ROLL_WORDS = {
+  split: { bad: ['ดาเมจ', 'pct'] }, pierce: { bad: ['ดาเมจ', 'pct'] }, bounce: { bonus: ['แรงเด้ง', 'share'] }, echo: { bonus: ['ร่ายซ้ำ', 'share'] },
+  wide: { bonus: ['พื้นที่', 'pct'], bad: ['ดาเมจ', 'pct'] }, focus: { bonus: ['ดาเมจ', 'pct'], bad: ['พื้นที่', 'pct'] }, linger: { bonus: ['วงค้างตีทุกวิ', 'share'] },
+  corpse: { bonus: ['ระเบิดศพ', 'share', ' ATK'] }, haste: { bonus: ['คูลดาวน์และดีเลย์', 'pct'], bad: ['ดาเมจ', 'pct'] }, heavy: { bonus: ['ดาเมจ', 'pct'], bad: ['ดีเลย์หลังร่าย', 'pct'] },
+  blood: { bonus: ['ดาเมจ', 'pct'], bad: ['HP/SP', 'hp'] }, execute: { bonus: ['ดาเมจเป้าเลือดต่ำ', 'pct'] }, corrode: { bonus: ['พิษ', 'share', ' ของดาเมจ'] }, burn: { bonus: ['ติดไฟ', 'sec'] },
+  curse: { bonus: ['เป้ารับดาเมจ', 'pct'] }, skyfall: { bonus: ['ดาวตก', 'share'] }, rush: { bonus: ['ดาเมจ', 'pct'] }, ambush: { bonus: ['ตีแรก', 'pct'] }, stagger: { bonus: ['มึน', 'sec'] },
+  pal: { bonus: ['สัตว์อยู่นานขึ้น', 'pct'] }, share: { bonus: ['ผลบัฟเพื่อน', 'share'] }, shell: { bonus: ['โล่', 'share', ' ของ HP สูงสุด'] },
+  moonrite: { bonus: ['กลางคืนดาเมจ', 'pct'], bad: ['กลางวันดาเมจ', 'pct'] },
+  boil: { bonus: ['ดาเมจเลือดน้อยสุด', 'pct'], bad: ['HP>80% ดาเมจ', 'pct'] }, lastgasp: { bonus: ['คูลดาวน์และดีเลย์', 'pct'] },
+  bloodsip: { bonus: ['ดูดเลือด', 'share4', ' ของดาเมจ'] }, bloodward: { bonus: ['โล่', 'share', ' ของ HP สูงสุด'] }, bloodseal: { bonus: ['สกิลนี้ดาเมจ', 'pct'] },
+  farshot: { bonus: ['ไกลสุดดาเมจ', 'pct'], bad: ['ใกล้<150 ดาเมจ', 'pct'] }, focusfire: { bonus: ['ตัวเดิมซ้ำ/ขั้น', 'share'], bad: ['ลูกแรก', 'pct'] },
+  cluster: { bonus: ['สะเก็ดละ', 'share'] }, boomerang: { bonus: ['ทางกลับ', 'share'] }, rapidbounce: { bonus: ['ชิ่งเริ่ม', 'share'] },
+  tempo: { bonus: ['เร็วขึ้น/ขั้น', 'share'], bad: ['ไม่มีขั้น', 'pct'] }, rend: { bonus: ['แผล/ชั้น', 'share'] }, splash: { bonus: ['กระเซ็น', 'share'], bad: ['เป้าหลัก', 'pct'] },
+  charge: { bonus: ['พลัง/ชั้น', 'share'] }, skillrhythm: { bonus: ['ลดคูล', 'sec2'] }, leech: { bonus: ['ดูดเลือด', 'share4', ' ของดาเมจ'] },
+  deepcut: { bonus: ['แรงขึ้น/ชั้นแผล', 'share'] }, woundburst: { bonus: ['แผลแตก', 'share', ' ของ ATK'] }, woundsip: { bonus: ['ฟื้น HP/ชั้นแผล', 'share'] }, thornmantle: { bonus: ['สะท้อน', 'raw'] },
+  arc: { bonus: ['ตีฝูงแรงขึ้นราว', 'share'] }, wildfire: { bonus: ['ตีฝูงแรงขึ้นราว', 'share'] }, frostbite: { bonus: ['ตีฝูงแรงขึ้นราว', 'share'] },
+  trap: { bonus: ['ตีฝูงแรงขึ้นราว', 'share'] }, venom: { bonus: ['เป้าเดียวแรงขึ้นราว', 'share'] }, shade: { bonus: ['เป้าเดียวแรงขึ้นราว', 'share'] },
+  apierce: { bonus: ['เจาะเกราะ', 'raw'] }, wpierce: { bonus: ['เจาะเวท', 'raw'] },
+};
+
+const CAT_MAP = Object.fromEntries((RDATA.categories || []).map(c => [c.id, c]));
+const SLOT_MAP = Object.fromEntries((RDATA.slots || []).map(s => [s.id, s]));
+
+let curRuneCat = 'ALL';
+let curRuneTier = 3;
+let cardTierState = {};
+
+function fmtRollVal(form, x) {
+  if (x == null || !Number.isFinite(Number(x))) return '—';
+  const n = Number(x);
+  const num1 = (v) => String(Math.round(v * 10) / 10);
+  const signed = (v) => (v >= 0 ? '+' : '−') + num1(Math.abs(v));
+  if (form === 'pct') return signed((n - 1) * 100) + '%';
+  if (form === 'share') return num1(n * 100) + '%';
+  if (form === 'share4') return String(Math.round(n * 1e6) / 1e4) + '%';
+  if (form === 'sec') return num1(n) + ' วิ';
+  if (form === 'sec2') return String(Math.round(n * 100) / 100) + ' วิ';
+  if (form === 'hp') return String(Math.round(n * 100) / 100);
+  return num1(n) + '%';
+}
+
+function getRollFields(rune, tierIdx) {
+  if (!rune || !rune.roll) return [];
+  const tObj = rune.tiers && rune.tiers[tierIdx - 1];
+  if (!tObj) return [];
+  const words = ROLL_WORDS[rune.id] || {};
+  const out = [];
+  for (const side of ['bonus', 'bad']) {
+    const key = rune.roll[side];
+    if (!key) continue;
+    const base = tObj[key];
+    if (base == null || typeof base !== 'number') continue;
+    const mode = side === 'bonus' ? (rune.roll.bonusMode || 'mul') : (rune.roll.badMode || 'mul');
+    const w = words[side] || [side === 'bonus' ? 'โบนัส' : 'ข้อเสีย', key === 'v' ? 'raw' : 'share'];
+    // rush T1/T2: k === 1 has no damage bonus to roll
+    if (w[1] === 'pct' && Math.abs(base - 1) < 1e-9) continue;
+    out.push({
+      side,
+      key,
+      mode,
+      base,
+      label: w[0] || (side === 'bonus' ? 'โบนัส' : 'ข้อเสีย'),
+      form: w[1] || 'share',
+      suffix: w[2] || '',
+      isGrading: side === 'bonus' || !rune.roll.bonus,
+      cutoffs: BDATA.helpers.cutoffsForBase(base, mode, side),
+    });
+  }
+  return out;
+}
+
+function fmtDelta(form, delta) {
+  if (!Number.isFinite(delta) || Math.abs(delta) < 1e-9) return 'ถึงแล้ว!';
+  const abs = Math.abs(delta);
+  if (form === 'pct' || form === 'share') return (delta >= 0 ? '+' : '−') + (Math.round(abs * 1000) / 10) + '%';
+  if (form === 'share4') return (delta >= 0 ? '+' : '−') + (Math.round(abs * 1e6) / 1e4) + '%';
+  if (form === 'sec') return (delta >= 0 ? '+' : '−') + (Math.round(abs * 10) / 10) + ' วิ';
+  if (form === 'sec2') return (delta >= 0 ? '+' : '−') + (Math.round(abs * 100) / 100) + ' วิ';
+  if (form === 'hp') return (delta >= 0 ? '+' : '−') + (Math.round(abs * 100) / 100);
+  return (delta >= 0 ? '+' : '−') + (Math.round(abs * 10) / 10) + '%';
+}
+
+function buildRuneFiltersAndStats() {
+  document.getElementById('statTotalRunes').textContent = String(RDATA.runes.length);
+  document.getElementById('statTotalCats').textContent = String(RDATA.categories.length);
+  document.getElementById('statTotalFlesh').textContent = String(OPTS.length);
+
+  // Home category preview badges
+  document.getElementById('homeCatPreview').innerHTML = RDATA.categories.slice(0, 5).map(c =>
+    `<span class="badge" style="background:${c.color}22;color:${c.color};border:1px solid ${c.color}55;">${esc(c.th)}</span>`
+  ).join('') + `<span class="badge b-fixed">+${Math.max(0, RDATA.categories.length - 5)} หมวด</span>`;
+
+  // Rune category tabs
+  const catTabs = document.getElementById('runeCatTabs');
+  const counts = {};
+  RDATA.runes.forEach(r => { counts[r.category] = (counts[r.category] || 0) + 1; });
+  catTabs.innerHTML = `<button class="tab active" data-cat="ALL">ทั้งหมด <span class="tab-cnt">(${RDATA.runes.length})</span></button>` +
+    RDATA.categories.map(c => `
+      <button class="tab" data-cat="${esc(c.id)}">
+        <span class="tab-dot" style="background:${esc(c.color)};"></span>
+        ${esc(c.th)} <span class="tab-cnt">(${counts[c.id] || 0})</span>
+      </button>
+    `).join('');
+
+  catTabs.querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      catTabs.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curRuneCat = btn.dataset.cat;
+      renderRunes();
+    };
+  });
+
+  // Class filter
+  const clsSel = document.getElementById('runeClassFilter');
+  clsSel.innerHTML = '<option value="ALL">ทุกอาชีพ</option><option value="UNIVERSAL">ใช้ได้ทุกอาชีพ (ไม่จำกัด)</option>' +
+    RDATA.classes.map(c => `<option value="${esc(c.id)}">${esc(c.th)} (Tier ${c.tier})</option>`).join('');
+
+  // Slot filter
+  const slotSel = document.getElementById('runeSlotFilter');
+  slotSel.innerHTML = '<option value="ALL">ทุกช่องที่ใส่ได้</option>' +
+    RDATA.slots.map(s => `<option value="${esc(s.id)}">${esc(s.th)}</option>`).join('');
+
+  // Border table category filter
+  const btCat = document.getElementById('btCatFilter');
+  btCat.innerHTML = `<option value="ALL">ทุกหมวด (${RDATA.runes.length})</option>` +
+    RDATA.categories.map(c => `<option value="${esc(c.id)}">${esc(c.th)} (${counts[c.id] || 0})</option>`).join('');
+
+  // Border calculator rune select grouped by category
+  const bcSel = document.getElementById('bcRuneSelect');
+  bcSel.innerHTML = RDATA.categories.map(c => {
+    const grp = RDATA.runes.filter(r => r.category === c.id);
+    if (!grp.length) return '';
+    return `<optgroup label="${esc(c.th)} (${grp.length})">` +
+      grp.map(r => `<option value="${esc(r.id)}">${esc(r.th)} (${esc(r.id)})</option>`).join('') +
+      `</optgroup>`;
+  }).join('');
+}
+
+function fmtCutNum(form, x) {
+  if (x == null || !Number.isFinite(Number(x))) return '—';
+  const n = Number(x);
+  if (form === 'pct') {
+    const v = Math.round((n - 1) * 1000) / 10;
+    return (v >= 0 ? '+' : '−') + Math.abs(v) + '%';
+  }
+  if (form === 'share') return (Math.round(n * 1000) / 10) + '';
+  if (form === 'share4') return (Math.round(n * 1e6) / 1e4) + '%';
+  if (form === 'sec') return (Math.round(n * 10) / 10) + ' วิ';
+  if (form === 'sec2') return (Math.round(n * 100) / 100) + ' วิ';
+  if (form === 'hp') return String(Math.round(n * 100) / 100);
+  return String(Math.round(n * 100) / 100);
+}
+
+function fmtPlainTop(form, goldVal) {
+  if (goldVal == null || !Number.isFinite(Number(goldVal))) return '—';
+  const n = Number(goldVal);
+  if (form === 'pct') return fmtCutNum(form, n - 0.0001);
+  if (form === 'share') return String(Math.round((n * 100 - 0.01) * 100) / 100);
+  if (form === 'share4') return (Math.round((n * 100 - 0.0001) * 10000) / 10000) + '%';
+  if (form === 'sec') return (Math.round((n - 0.01) * 100) / 100) + ' วิ';
+  if (form === 'sec2') return (Math.round((n - 0.01) * 100) / 100) + ' วิ';
+  if (form === 'hp') return String(Math.round((n - 0.01) * 100) / 100);
+  return String(Math.round((n - 0.01) * 100) / 100);
+}
+
+function fmtRangeEnd(form, boundaryVal, targetVal) {
+  if (boundaryVal == null || !Number.isFinite(Number(boundaryVal))) return '—';
+  const b = Number(boundaryVal);
+  const t = Number(targetVal);
+  const dir = t >= b ? -1 : 1; // step slightly below boundary when ascending, slightly above when descending
+  if (form === 'pct') {
+    const v = Math.round((b - 1) * 1000 + dir) / 10;
+    return (v >= 0 ? '+' : '−') + Math.abs(v) + '%';
+  }
+  if (form === 'share') {
+    const v = Math.round(b * 1000 + dir) / 10;
+    return v + '%';
+  }
+  if (form === 'share4') {
+    const v = Math.round(b * 1e6 + dir * 100) / 1e4;
+    return v + '%';
+  }
+  if (form === 'sec') {
+    const v = Math.round(b * 10 + dir) / 10;
+    return v + ' วิ';
+  }
+  if (form === 'sec2') {
+    const v = Math.round(b * 100 + dir) / 100;
+    return v + ' วิ';
+  }
+  if (form === 'hp') {
+    const v = Math.round(b * 100 + dir) / 100;
+    return String(v);
+  }
+  const v = Math.round(b * 10 + dir) / 10;
+  return v + '%';
+}
+
+function fmtCut2(form, x) {
+  if (x == null || !Number.isFinite(Number(x))) return '—';
+  const n = Number(x);
+  if (form === 'pct') {
+    const v = Math.round((n - 1) * 10000) / 100;
+    return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + '%';
+  }
+  if (form === 'share') return (Math.round(n * 10000) / 100).toFixed(2) + '%';
+  if (form === 'share4') return (Math.round(n * 1e6) / 1e4).toFixed(4) + '%';
+  if (form === 'sec' || form === 'sec2') return (Math.round(n * 100) / 100).toFixed(2) + ' วิ';
+  if (form === 'hp') return (Math.round(n * 100) / 100).toFixed(2);
+  return (Math.round(n * 100) / 100).toFixed(2) + '%';
+}
+
+function fmtRangeEnd2(form, boundaryVal, targetVal) {
+  if (boundaryVal == null || !Number.isFinite(Number(boundaryVal))) return '—';
+  const b = Number(boundaryVal);
+  const t = Number(targetVal);
+  const dir = t >= b ? -1 : 1;
+  if (form === 'pct') {
+    const v = (Math.round((b - 1) * 10000) + dir) / 100;
+    return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + '%';
+  }
+  if (form === 'share') {
+    const v = (Math.round(b * 10000) + dir) / 100;
+    return v.toFixed(2) + '%';
+  }
+  if (form === 'share4') {
+    const v = (Math.round(b * 1e6) + dir * 100) / 1e4;
+    return v.toFixed(4) + '%';
+  }
+  if (form === 'sec' || form === 'sec2') {
+    const v = (Math.round(b * 100) + dir) / 100;
+    return v.toFixed(2) + ' วิ';
+  }
+  if (form === 'hp') {
+    const v = (Math.round(b * 100) + dir) / 100;
+    return v.toFixed(2);
+  }
+  const v = (Math.round(b * 100) + dir) / 100;
+  return v.toFixed(2) + '%';
+}
+
+function dispSpec(form) {
+  if (form === 'sec2' || form === 'hp') return { step: 0.01, half: 0.005, dp: 2, unit: form === 'sec2' ? ' วิ' : '', signed: false };
+  if (form === 'share4') return { step: 0.0001, half: 0.00005, dp: 4, unit: '%', signed: false };
+  if (form === 'sec') return { step: 0.1, half: 0.05, dp: 1, unit: ' วิ', signed: false };
+  if (form === 'pct') return { step: 0.1, half: 0.05, dp: 1, unit: '%', signed: true };
+  return { step: 0.1, half: 0.05, dp: 1, unit: '%', signed: false };
+}
+
+function toDispVal(form, x) {
+  const n = Number(x);
+  if (form === 'pct') return (n - 1) * 100;
+  if (form === 'share' || form === 'share4') return n * 100;
+  return n;
+}
+
+function fmtDispStep(spec, d) {
+  const v = Math.round(d * Math.pow(10, spec.dp)) / Math.pow(10, spec.dp);
+  if (spec.signed) return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(spec.dp) + spec.unit;
+  return v.toFixed(spec.dp) + spec.unit;
+}
+
+// Compute smallest (or largest when descending) 1-decimal displayed value guaranteed to be >= goldRaw (or <= goldRaw)
+function guaranteedValue(cut, form, targetKey) {
+  const EPS = 1e-9;
+  const spec = dispSpec(form);
+  const loD = toDispVal(form, cut.min);
+  const hiD = toDispVal(form, cut.max);
+  const tD = toDispVal(form, cut[targetKey || 'gold']);
+  const asc = hiD >= loD;
+
+  let g;
+  if (asc) {
+    g = Math.ceil((tD + spec.half - EPS) / spec.step) * spec.step;
+    if (g > hiD + EPS) return { ok: false, val: hiD, text: 'ค่าสูงสุดเท่านั้น', isAtMax: true, asc: true, spec, targetD: tD };
+    return { ok: true, val: g, text: `≥ ${fmtDispStep(spec, g)}`, numText: fmtDispStep(spec, g), isAtMax: false, asc: true, spec, targetD: tD };
+  } else {
+    g = Math.floor((tD - spec.half + EPS) / spec.step) * spec.step;
+    if (g < hiD - EPS) return { ok: false, val: hiD, text: 'ค่าดีสุดเท่านั้น', isAtMax: true, asc: false, spec, targetD: tD };
+    return { ok: true, val: g, text: `≤ ${fmtDispStep(spec, g)}`, numText: fmtDispStep(spec, g), isAtMax: false, asc: false, spec, targetD: tD };
+  }
+}
+
+function buildMarketPillsData(c, f) {
+  const spec = dispSpec(f);
+  const loD = toDispVal(f, c.min);
+  const hiD = toDispVal(f, c.max);
+  const plainD = toDispVal(f, c.plain);
+  const goldD = toDispVal(f, c.gold);
+  const asc = hiD >= loD;
+  const gg = guaranteedValue(c, f, 'gold');
+
+  const goldStartD = gg.ok ? gg.val : hiD;
+  const plainStartD = asc ? Math.ceil((plainD - 1e-9) / spec.step) * spec.step : Math.floor((plainD + 1e-9) / spec.step) * spec.step;
+  const greyEndD = asc ? plainStartD - spec.step : plainStartD + spec.step;
+  const plainEndD = asc ? goldStartD - spec.step : goldStartD + spec.step;
+
+  return {
+    spec,
+    asc,
+    totalText: `${fmtDispStep(spec, loD)}–${fmtDispStep(spec, hiD)}`,
+    greyText: `${fmtDispStep(spec, loD)}–${fmtDispStep(spec, greyEndD)}`,
+    plainText: `${fmtDispStep(spec, plainStartD)}–${fmtDispStep(spec, plainEndD)}`,
+    goldText: gg.ok ? `${fmtDispStep(spec, goldStartD)}–${fmtDispStep(spec, hiD)}` : gg.text,
+    goldStartText: gg.ok ? gg.text : gg.text,
+    goldTooltip: `ค่าจริงตัดที่ ${goldD.toFixed(Math.max(2, spec.dp))}${spec.unit} แต่ตลาดปัดเลข จึงแสดงค่าการันตีทอง 100% ที่ ${fmtDispStep(spec, goldStartD)}`,
+  };
+}
+
+function buildRuneBorderMiniHtml(r, activeTier) {
+  const fields = getRollFields(r, activeTier);
+  const gradeField = fields.find(f => f.isGrading) || fields[0];
+  const roman = ['', 'I', 'II', 'III'][activeTier] || 'III';
+
+  if (!r.roll) {
+    return `<div class="rune-border-mini"><span class="badge b-fixed">ค่าตายตัว (ไม่สุ่มขอบสี)</span><span style="color:var(--muted);">rollGrade() = ""</span></div>`;
+  }
+  if (!gradeField) {
+    return `<div class="rune-border-mini"><span class="badge b-fixed">ขั้น ${roman} ค่าตายตัว (ไม่สุ่มขอบสี)</span><button class="btn-ghost" data-calc-rune="${esc(r.id)}" style="padding:3px 9px;font-size:11.5px;">เช็กขั้น III →</button></div>`;
+  }
+  const c = gradeField.cutoffs;
+  const f = gradeField.form;
+  const sfx = gradeField.suffix || '';
+  const mp = buildMarketPillsData(c, f);
+
+  return `
+    <div class="rune-border-mini">
+      <div class="rb-compact-line" style="justify-content:space-between;">
+        <span><b>ขั้น ${roman}</b> · ช่วงทั้งหมด: <strong style="color:#f8fafc;">${esc(mp.totalText + sfx)}</strong></span>
+        <button class="btn-ghost btn-gold" data-calc-rune="${esc(r.id)}" style="padding:2px 8px;font-size:11px;">🎯 คำนวณขอบสี</button>
+      </div>
+      <div class="rb-pills">
+        <span class="badge b-grey">ต่ำ (เทา): ${esc(mp.greyText)}</span>
+        <span class="badge b-plain">ปกติ (เขียว): ${esc(mp.plainText)}</span>
+        <span class="badge b-gold" title="${esc(mp.goldTooltip)}">ทอง: ${esc(mp.goldText)}</span>
+      </div>
+    </div>`;
+}
+
+function buildRuneCardInner(r) {
+  const activeTier = cardTierState[r.id] || curRuneTier;
+  const cat = CAT_MAP[r.category] || { th: r.category, color: '#8ab4f8' };
+  const whoClasses = r.who.classes === 'all'
+    ? '<span style="color:#86efac;">ทุกอาชีพ</span>'
+    : (r.who.classes || []).map(c => esc(c.th)).join(', ');
+  const whoSkills = (r.who.skills && r.who.skills.length)
+    ? `<div><b>สกิลที่ใช้ได้:</b> ${r.who.skills.map(s => esc(s.th)).join(', ')}</div>` : '';
+  const whoExcl = (r.who.excludeSkills && r.who.excludeSkills.length)
+    ? `<div style="color:#fca5a5;"><b>ยกเว้นสกิล:</b> ${r.who.excludeSkills.map(s => esc(s.th)).join(', ')}</div>` : '';
+  const whoWep = r.who.weapon ? `<div><b>อาวุธ:</b> ${esc(r.who.weapon)}</div>` : '';
+
+  return `
+    <div class="rune-card-head">
+      <div class="rune-art">${runeIconHtml(r)}</div>
+      <div class="rune-head-info">
+        <div class="rune-title-row">
+          <div>
+            <h3 class="card-title" style="font-size:16.5px;">${esc(r.th)}</h3>
+            <div class="rune-en">${esc(r.en)} · <code>${esc(r.id)}</code></div>
+          </div>
+          <span class="badge" style="background:${esc(cat.color)}22;color:${esc(cat.color)};border:1px solid ${esc(cat.color)}55;">${esc(cat.th)}</span>
+        </div>
+        <div class="slots" style="margin-top:6px;">
+          ${(r.slots || []).map(sl => `<span class="slot-tag st-s">${esc(sl)}</span>`).join('')}
+          ${r.element ? `<span class="badge b-elem">ธาตุ: ${esc(r.element)}</span>` : ''}
+          ${r.roll && !r.roll.bonus && r.roll.bad ? `<span class="badge b-warn">ตัดสินสีจากข้อเสีย (qd)</span>` : ''}
+          ${r.autoNoTrigger ? `<span class="badge b-warn" title="เวทที่ร่ายอัตโนมัติร่ายเองไม่ทำให้รูนนี้ทำงาน">ไม่ทำงานกับออโต้ร่าย</span>` : ''}
+          ${r.clash ? `<span class="badge b-danger">ขัดกับ: ${esc(r.clash)}</span>` : ''}
+        </div>
+      </div>
+    </div>
+
+    <div class="rune-tier-box">
+      ${r.tiers.map(t => `
+        <div class="tier t${t.tier} ${t.tier === activeTier ? 'selected-tier' : ''}" data-card-rune="${esc(r.id)}" data-card-tier="${t.tier}" role="button" tabindex="0" title="คลิกเพื่อดูช่วงขอบสีขั้น ${esc(t.roman)}">
+          <span class="lbl">ขั้น ${esc(t.roman)}</span>
+          <span class="val">${esc(t.text)}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="rune-who">
+      <div><b>อาชีพที่ใส่ได้:</b> ${whoClasses}</div>
+      ${whoWep}${whoSkills}${whoExcl}
+    </div>
+
+    ${buildRuneBorderMiniHtml(r, activeTier)}
+
+    <div class="rune-src">
+      📦 ${esc(r.source || '—')}
+    </div>
+  `;
+}
+
+function bindRuneCardEvents(root) {
+  root.querySelectorAll('[data-card-rune][data-card-tier]').forEach(box => {
+    const pick = () => {
+      const rid = box.dataset.cardRune;
+      const t = Number(box.dataset.cardTier) || curRuneTier;
+      cardTierState[rid] = t;
+      const cardEl = document.getElementById('rune-card-' + rid);
+      const rune = RDATA.runes.find(x => x.id === rid);
+      if (cardEl && rune) {
+        cardEl.innerHTML = buildRuneCardInner(rune);
+        bindRuneCardEvents(cardEl);
+      }
+    };
+    box.onclick = pick;
+    box.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pick();
+      }
+    };
+  });
+  root.querySelectorAll('[data-calc-rune]').forEach(btn => {
+    btn.onclick = () => {
+      const rid = btn.dataset.calcRune;
+      openRuneInCalculator(rid, cardTierState[rid] || curRuneTier);
+    };
+  });
+}
+
+function renderRunes() {
+  const cls = document.getElementById('runeClassFilter').value;
+  const slot = document.getElementById('runeSlotFilter').value;
+  const rollMode = document.getElementById('runeRollFilter').value;
+  const q = document.getElementById('runeSearchBox').value.trim().toLowerCase();
+
+  const list = RDATA.runes.filter(r => {
+    if (curRuneCat !== 'ALL' && r.category !== curRuneCat) return false;
+    if (cls === 'UNIVERSAL' && r.who.classes !== 'all') return false;
+    if (cls !== 'ALL' && cls !== 'UNIVERSAL') {
+      if (r.who.classes === 'all') return false;
+      if (!Array.isArray(r.who.classes) || !r.who.classes.some(c => c.id === cls)) return false;
+    }
+    if (slot !== 'ALL' && r.on !== slot) return false;
+    if (rollMode === 'hasRoll' && !r.roll) return false;
+    if (rollMode === 'fixed' && r.roll) return false;
+    if (rollMode === 'drawbackOnly' && !(r.roll && !r.roll.bonus && r.roll.bad)) return false;
+    if (rollMode === 'autoNo' && !r.autoNoTrigger) return false;
+    if (q) {
+      const hay = [
+        r.id, r.th, r.en, r.desc, r.source, r.on, r.element,
+        (CAT_MAP[r.category] && CAT_MAP[r.category].th) || '',
+        (r.slots || []).join(' '),
+        r.who && r.who.classes === 'all' ? 'ทุกอาชีพ' : (r.who && Array.isArray(r.who.classes) ? r.who.classes.map(c => c.th + ' ' + c.id).join(' ') : ''),
+        r.who && r.who.skills ? r.who.skills.map(s => s.th + ' ' + s.id).join(' ') : '',
+        r.who && r.who.weapon ? r.who.weapon : '',
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('runeCountLabel').textContent = `แสดง ${list.length} / ${RDATA.runes.length} รูน`;
+  const grid = document.getElementById('runeCardsGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:34px;background:var(--panel);border:1px solid var(--border);border-radius:14px;">ไม่พบรูนที่ตรงกับตัวกรอง</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(r => {
+    const cat = CAT_MAP[r.category] || { th: r.category, color: '#8ab4f8' };
+    return `<article class="card" id="rune-card-${esc(r.id)}" style="border-top:3px solid ${esc(cat.color)};">${buildRuneCardInner(r)}</article>`;
+  }).join('');
+
+  bindRuneCardEvents(grid);
+}
+
+/* ── Global Border Rules & Interactive Calculator ── */
+function renderBorderRules() {
+  document.getElementById('bcFormulaText').textContent = BDATA.formulaText || '';
+  document.getElementById('bcDistNote').textContent = BDATA.distributionNote || '';
+
+  document.getElementById('bcTierCards').innerHTML = (BDATA.tiers || []).map(t => `
+    <div class="bt-card" style="border-color:${esc(t.darkBorderHex || t.borderHex)};background:${esc(t.darkBgHex || 'rgba(11,16,27,0.72)')};">
+      <div class="bt-name" style="color:${esc(t.darkTextHex || t.color)};">
+        <span>ขอบสี: ${esc(t.label)}</span>
+        <span style="font-size:13px;">${esc(t.oddsPct)}%</span>
+      </div>
+      <div class="bt-cond">${esc(t.conditionText)}</div>
+      <div class="bt-odds">โอกาสออกต่อการทอยใหม่: <b>${esc(t.oddsFraction)}</b> · สีในเกม: <code>${esc(t.borderHex)}</code></div>
+    </div>
+  `).join('');
+
+  const ov = BDATA.perRuneOverrides || {};
+  document.getElementById('bcRuleNotes').innerHTML = `
+    <div class="info-box">
+      <b>รูนค่าคงที่ (ไม่มีขอบสี)</b><br>
+      ${(ov.fixedNoRoll || []).map(id => `<code>${esc(id)}</code>`).join(', ')}<br>
+      <span style="color:#94a3b8;font-size:12px;">${esc(ov.fixedNoRollNote || '')}</span>
+    </div>
+    <div class="info-box">
+      <b>รูนตัดสินสีจากข้อเสีย (<code>qd</code>)</b><br>
+      ${(ov.drawbackOnlyGradedByQd || []).map(id => `<code>${esc(id)}</code>`).join(', ')}<br>
+      <span style="color:#94a3b8;font-size:12px;">${esc(ov.drawbackOnlyNote || '')}</span>
+    </div>
+    <div class="info-box">
+      <b>ข้อยกเว้น &amp; คู่ขัดกัน</b><br>
+      • <code>rush</code>: ${esc((ov.tierSpecificExceptions && ov.tierSpecificExceptions.rush && ov.tierSpecificExceptions.rush.note) || '')}<br>
+      • <code>bounce</code> ↔ <code>rapidbounce</code>: ${esc((ov.clashPairs && ov.clashPairs.note) || '')}
+    </div>
+  `;
+}
+
+function populateCalcFields(keepValue) {
+  const runeId = document.getElementById('bcRuneSelect').value;
+  const tier = Number(document.getElementById('bcTierSelect').value) || 3;
+  const rune = RDATA.runes.find(r => r.id === runeId);
+  const fSel = document.getElementById('bcFieldSelect');
+  const fields = getRollFields(rune, tier);
+
+  if (!fields.length) {
+    fSel.innerHTML = '<option value="NONE">ไม่มีค่าทอย (คงที่)</option>';
+    fSel.disabled = true;
+    document.getElementById('bcValueInput').value = '';
+    document.getElementById('bcValueInput').disabled = true;
+    document.getElementById('bcRangeSlider').disabled = true;
+  } else {
+    fSel.disabled = false;
+    document.getElementById('bcValueInput').disabled = false;
+    document.getElementById('bcRangeSlider').disabled = false;
+    fSel.innerHTML = fields.map((f, idx) =>
+      `<option value="${idx}">${esc(f.label)} (${f.side === 'bonus' ? 'โบนัส qb' : 'ข้อเสีย qd'}${f.isGrading ? ' · ใช้ตัดสินสี' : ''})</option>`
+    ).join('');
+    if (!keepValue) {
+      const f = fields[0];
+      const baseVal = f.cutoffs.plain;
+      document.getElementById('bcValueInput').value = Number(baseVal.toFixed(6));
+      document.getElementById('bcRangeSlider').value = '71.4';
+    }
+  }
+  updateBorderCalc();
+}
+
+function setCalcFromQ(q) {
+  const runeId = document.getElementById('bcRuneSelect').value;
+  const tier = Number(document.getElementById('bcTierSelect').value) || 3;
+  const rune = RDATA.runes.find(r => r.id === runeId);
+  const fields = getRollFields(rune, tier);
+  const idx = Number(document.getElementById('bcFieldSelect').value) || 0;
+  const f = fields[idx];
+  if (!f) return;
+  const val = BDATA.helpers.rolledValue(f.base, q, f.mode, f.side);
+  document.getElementById('bcValueInput').value = Number(val.toFixed(6));
+  const t = ((q - (-0.25)) / 0.35) * 100;
+  document.getElementById('bcRangeSlider').value = String(Math.max(0, Math.min(100, t)).toFixed(1));
+  updateBorderCalc();
+}
+
+function updateBorderCalc() {
+  const runeId = document.getElementById('bcRuneSelect').value;
+  const tier = Number(document.getElementById('bcTierSelect').value) || 3;
+  const rune = RDATA.runes.find(r => r.id === runeId);
+  const fields = getRollFields(rune, tier);
+  const idx = Number(document.getElementById('bcFieldSelect').value) || 0;
+  const f = fields[idx];
+  const card = document.getElementById('bcPreviewCard');
+  const art = document.getElementById('bcPreviewArt');
+  const noteEl = document.getElementById('bcSpecialNote');
+
+  if (!rune) return;
+
+  if (!f) {
+    art.innerHTML = runeIconHtml(rune, '#64748b');
+    card.style.borderColor = '#64748b';
+    card.style.boxShadow = 'none';
+    card.style.background = 'rgba(11,16,27,0.85)';
+    document.getElementById('bcPreviewMeta').textContent = `${rune.th} (${rune.id}) · ขั้น ${['', 'I', 'II', 'III'][tier]}`;
+    document.getElementById('bcPreviewGrade').textContent = 'คงที่ (ไม่มีขอบสี)';
+    document.getElementById('bcPreviewGrade').style.color = '#cbd5e1';
+    document.getElementById('bcPreviewOdds').textContent = 'ไม่มีการทอยในขั้นนี้';
+    document.getElementById('bcUnitHint').textContent = 'ค่าคงที่';
+    document.getElementById('bcStatQ').textContent = '—';
+    document.getElementById('bcStatRangePct').textContent = '—';
+    document.getElementById('bcStatToGold').textContent = '—';
+    document.getElementById('bcStatToMax').textContent = '—';
+    document.getElementById('bcPreviewRanges').innerHTML = rune.id === 'rush' && tier < 3
+      ? 'รูนพุ่ง ขั้น I และ II ไม่มีโบนัสดาเมจให้ทอย (k = 1) จะมีขอบสีเฉพาะ <b>ขั้น III</b> เท่านั้น'
+      : 'รูนนี้ไม่มีฟิลด์ <code>roll</code> ในโค้ดเกม — ค่าคงที่เสมอ';
+    noteEl.style.display = 'none';
+    return;
+  }
+
+  const c = f.cutoffs;
+  const rawVal = Number(document.getElementById('bcValueInput').value);
+  const val = Number.isFinite(rawVal) ? rawVal : c.plain;
+  const res = BDATA.helpers.classify(val, c.min, c.max);
+
+  // Sync slider gently
+  if (Number.isFinite(res.rangePct)) {
+    document.getElementById('bcRangeSlider').value = String(Math.max(0, Math.min(100, res.rangePct)));
+  }
+
+  art.innerHTML = runeIconHtml(rune, res.darkTextHex || res.borderHex);
+  card.style.borderColor = res.darkTextHex || res.borderHex;
+  card.style.background = res.darkBgHex || 'rgba(11,16,27,0.85)';
+  card.style.boxShadow = res.key === 'gold' ? '0 0 24px rgba(255, 209, 102, 0.25)' : 'none';
+
+  document.getElementById('bcUnitHint').textContent = `ค่าดิบในช่วง ${Number(c.min.toFixed(4))} ถึง ${Number(c.max.toFixed(4))} · แสดงผล: ${fmtRollVal(f.form, val)}${f.suffix}`;
+  document.getElementById('bcPreviewMeta').textContent = `${rune.th} · ขั้น ${['', 'I', 'II', 'III'][tier]} · ${f.label}`;
+  document.getElementById('bcPreviewGrade').textContent = `ขอบสี: ${res.label}`;
+  document.getElementById('bcPreviewGrade').style.color = res.darkTextHex || res.color;
+  document.getElementById('bcPreviewOdds').textContent = res.oddsPct != null
+    ? `โอกาสทอยได้ขอบสีนี้: ${res.oddsPct}% (${res.label})${res.outOfRange ? ' · *ค่านี้อยู่นอกช่วงปกติ' : ''}`
+    : 'ค่าคงที่';
+
+  document.getElementById('bcStatQ').textContent = res.pct != null ? `${res.pct >= 0 ? '+' : ''}${res.pct}%` : '—';
+  document.getElementById('bcStatRangePct').textContent = res.rangePct != null ? `${res.rangePct}%` : '—';
+  document.getElementById('bcStatToGold').textContent = res.key === 'gold'
+    ? 'ได้ขอบทองแล้ว!'
+    : `${fmtDelta(f.form, res.deltaToGold)} (ถึง ${fmtRollVal(f.form, c.gold)})`;
+  document.getElementById('bcStatToMax').textContent = Math.abs(res.deltaToMax || 0) < 1e-9
+    ? 'เต็มเพดานแล้ว!'
+    : `${fmtDelta(f.form, res.deltaToMax)} (ถึง ${fmtRollVal(f.form, c.max)})`;
+
+  document.getElementById('bcPreviewRanges').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+      <span class="badge b-grey">ต่ำ: ${fmtRollVal(f.form, c.min)} → &lt;${fmtRollVal(f.form, c.plain)}</span>
+      <span class="badge b-plain">ปกติ: ${fmtRollVal(f.form, c.plain)} → &lt;${fmtRollVal(f.form, c.gold)}</span>
+      <span class="badge b-gold">ทอง: ${fmtRollVal(f.form, c.gold)} → ${fmtRollVal(f.form, c.max)}</span>
+    </div>
+    <div>ค่าที่คุณกรอกแสดงผลในเกมเป็น: <b style="color:#fff;">${esc(f.label)} ${fmtRollVal(f.form, val)}${esc(f.suffix)}</b> (ฐาน 0% = <code>${fmtRollVal(f.form, c.base)}${esc(f.suffix)}</code>)</div>
+  `;
+
+  if (!f.isGrading) {
+    noteEl.style.display = 'block';
+    noteEl.textContent = '* ฟิลด์นี้เป็นข้อเสีย (qd) แต่รูนนี้มีโบนัส (qb) ดังนั้นสีกรอบจริงในเกมจะตัดสินจากโบนัส qb';
+  } else if (rune.roll && !rune.roll.bonus && rune.roll.bad) {
+    noteEl.style.display = 'block';
+    noteEl.textContent = '* รูนนี้ไม่มีโบนัส สีกรอบในเกมจึงตัดสินจากข้อเสีย qd (q ยิ่งสูง = ลดโทษลงได้มาก)';
+  } else {
+    noteEl.style.display = 'none';
+  }
+}
+
+function openRuneInCalculator(runeId, tier) {
+  document.getElementById('bcRuneSelect').value = runeId;
+  document.getElementById('bcTierSelect').value = String(tier || curRuneTier || 3);
+  populateCalcFields(false);
+  renderBorderTable();
+  const el = document.getElementById('borderCalcSection');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderBorderTable() {
+  const cat = document.getElementById('btCatFilter').value;
+  const tier = Number(document.getElementById('btTierFilter').value) || 3;
+  const q = document.getElementById('btSearch').value.trim().toLowerCase();
+  const activeRune = document.getElementById('bcRuneSelect').value;
+
+  const list = RDATA.runes.filter(r => {
+    if (cat !== 'ALL' && r.category !== cat) return false;
+    if (q && !(r.th + ' ' + r.id + ' ' + r.en).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('borderTableBody').innerHTML = list.map(r => {
+    const cMeta = CAT_MAP[r.category] || { th: r.category, color: '#8ab4f8' };
+    const fields = getRollFields(r, tier);
+    const gf = fields.find(f => f.isGrading) || fields[0];
+    if (!gf) {
+      return `
+        <tr class="tr-click ${r.id === activeRune ? 'tr-active' : ''}" data-pick-rune="${esc(r.id)}">
+          <td><div style="display:flex;align-items:center;gap:8px;"><div class="rune-art-sm">${runeIconHtml(r)}</div><div><b>${esc(r.th)}</b> <span style="color:var(--muted);font-size:11.5px;">(${esc(r.id)})</span></div></div></td>
+          <td><span class="badge" style="background:${esc(cMeta.color)}22;color:${esc(cMeta.color)};border:1px solid ${esc(cMeta.color)}44;">${esc(cMeta.th)}</span></td>
+          <td style="color:var(--muted);">${r.id === 'rush' && tier < 3 ? 'เฉพาะขั้น III' : 'ไม่มีค่าทอย'}</td>
+          <td colspan="5" class="c" style="color:var(--muted);">ค่าคงที่ — ไม่มีขอบสี</td>
+        </tr>`;
+    }
+    const c = gf.cutoffs;
+    const mp = buildMarketPillsData(c, gf.form);
+    return `
+      <tr class="tr-click ${r.id === activeRune ? 'tr-active' : ''}" data-pick-rune="${esc(r.id)}">
+        <td><div style="display:flex;align-items:center;gap:8px;"><div class="rune-art-sm">${runeIconHtml(r)}</div><div><b>${esc(r.th)}</b> <span style="color:var(--muted);font-size:11.5px;">(${esc(r.id)})</span></div></div></td>
+        <td><span class="badge" style="background:${esc(cMeta.color)}22;color:${esc(cMeta.color)};border:1px solid ${esc(cMeta.color)}44;">${esc(cMeta.th)}</span></td>
+        <td>${esc(gf.label)} <span style="color:var(--muted);font-size:11px;">(${gf.side === 'bonus' ? 'qb' : 'qd'})</span></td>
+        <td class="c" style="color:#cbd5e1;">${esc(mp.greyText)}</td>
+        <td class="c" style="color:#5eead4;">${esc(mp.plainText)}</td>
+        <td class="c" style="color:#ffd166;font-weight:700;" title="${esc(mp.goldTooltip)}">${esc(mp.goldText)}</td>
+        <td class="c" style="color:#fef08a;font-weight:800;white-space:nowrap;">${esc(mp.goldStartText)}</td>
+        <td class="c" style="font-family:monospace;">${fmtDispStep(mp.spec, toDispVal(gf.form, c.base))}</td>
+      </tr>`;
+  }).join('');
+
+  document.querySelectorAll('#borderTableBody [data-pick-rune]').forEach(tr => {
+    tr.onclick = () => openRuneInCalculator(tr.dataset.pickRune, tier);
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   5. GLOBAL QUICK SEARCH (HOME + CTRL+K MODAL)
+   ════════════════════════════════════════════════════════════ */
+function searchCodex(query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return [];
+  const results = [];
+  OPTS.forEach(o => {
+    if ((o.th + ' ' + o.id + ' ' + o.desc + ' ' + o.tip).toLowerCase().includes(q)) {
+      results.push({ type: 'flesh', id: o.id, title: o.th, sub: o.desc, tag: 'แก่นโพรง', tagCls: 'b-atk' });
+    }
+  });
+  RDATA.runes.forEach(r => {
+    const clsTxt = r.who.classes === 'all' ? 'ทุกอาชีพ' : (r.who.classes || []).map(c => c.th).join(' ');
+    if ((r.th + ' ' + r.en + ' ' + r.id + ' ' + r.desc + ' ' + clsTxt + ' ' + (r.source || '')).toLowerCase().includes(q)) {
+      results.push({ type: 'rune', id: r.id, title: r.th, sub: r.desc, tag: (CAT_MAP[r.category] && CAT_MAP[r.category].th) || 'รูน', tagCls: 'b-elem', rune: r });
+    }
+  });
+  FDATA.fish.forEach(f => {
+    const hay = [f.name, f.en, f.id, f.desc, (f.waterNames || []).join(' '), (f.uses || []).join(' '), f.rarityTh].join(' ').toLowerCase();
+    if (hay.includes(q)) {
+      results.push({ type: 'fish', id: f.id, title: f.name, sub: f.desc || (f.waterNames || []).join(', '), tag: 'ปลา · ' + f.rarityTh, tagCls: 'b-rar-' + f.rarity, fish: f });
+    }
+  });
+  FDATA.spots.forEach(s => {
+    if ((s.name + ' ' + s.mapId + ' ' + s.waterName + ' ' + (s.lvText || '')).toLowerCase().includes(q)) {
+      results.push({ type: 'spot', id: s.mapId, title: s.name, sub: `${s.waterName} · ${s.lvText || ''} · ${s.fishIds.length} รายการ`, tag: 'แมพตกปลา', tagCls: 'b-plain' });
+    }
+  });
+  return results.slice(0, 20);
+}
+
+function renderSearchItems(container, query, onPick) {
+  const items = searchCodex(query);
+  if (!query.trim()) {
+    container.classList.remove('open');
+    container.innerHTML = '';
+    return;
+  }
+  if (!items.length) {
+    container.innerHTML = '<div style="padding:14px;text-align:center;color:#94a3b8;font-size:13px;">ไม่พบรายการที่ตรงกัน</div>';
+    container.classList.add('open');
+    return;
+  }
+  container.innerHTML = items.map(it => `
+    <div class="gr-item" data-type="${it.type}" data-id="${esc(it.id)}">
+      <div class="gr-left">
+        ${it.type === 'rune' && it.rune
+          ? `<div class="rune-art-sm">${runeIconHtml(it.rune)}</div>`
+          : it.type === 'fish' && it.fish
+            ? `<div class="rune-art-sm">${fishIconHtml(it.fish)}</div>`
+            : `<div class="rune-art-sm" style="font-size:18px;">${it.type === 'spot' ? '🗺️' : '🩸'}</div>`}
+        <div style="min-width:0;">
+          <div class="gr-title">${esc(it.title)} <span style="color:var(--muted);font-weight:400;font-size:11.5px;">(${esc(it.id)})</span></div>
+          <div class="gr-sub">${esc(it.sub)}</div>
+        </div>
+      </div>
+      <span class="gr-tag ${it.tagCls}">${esc(it.tag)}</span>
+    </div>
+  `).join('');
+  container.classList.add('open');
+  container.querySelectorAll('.gr-item').forEach(el => {
+    el.onclick = () => onPick(el.dataset.type, el.dataset.id);
+  });
+}
+
+function jumpFromSearch(type, id) {
+  document.getElementById('searchModal').classList.remove('open');
+  document.getElementById('homeSearchResults').classList.remove('open');
+  if (type === 'flesh') {
+    curSlot = 'ALL';
+    document.querySelectorAll('#slotTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.slot === 'ALL'));
+    document.getElementById('groupFilter').value = 'ALL';
+    document.getElementById('scopeFilter').value = 'ALL';
+    document.getElementById('searchBox').value = id;
+    render();
+    switchView('flesh');
+  } else if (type === 'fish') {
+    setFishMode('fish');
+    document.getElementById('fishWaterFilter').value = 'ALL';
+    document.getElementById('fishSpotFilter').value = 'ALL';
+    document.getElementById('fishRarityFilter').value = 'ALL';
+    document.getElementById('fishTimeFilter').value = 'ALL';
+    document.getElementById('fishSearchBox').value = id;
+    renderFishAll();
+    switchView('fishing');
+  } else if (type === 'spot') {
+    setFishMode('spots');
+    document.getElementById('fishWaterFilter').value = 'ALL';
+    document.getElementById('fishSpotFilter').value = id;
+    document.getElementById('fishSearchBox').value = '';
+    renderFishAll();
+    switchView('fishing');
+  } else {
+    curRuneCat = 'ALL';
+    document.querySelectorAll('#runeCatTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.cat === 'ALL'));
+    document.getElementById('runeClassFilter').value = 'ALL';
+    document.getElementById('runeSlotFilter').value = 'ALL';
+    document.getElementById('runeRollFilter').value = 'ALL';
+    document.getElementById('runeSearchBox').value = id;
+    renderRunes();
+    switchView('runes');
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   5B. FISHING DATABASE (data-fishing.js)
+   ════════════════════════════════════════════════════════════ */
+const FDATA = window.NC_FISH_DATA || { meta: {}, waterTypes: [], spots: [], fish: [], rods: [], perks: [], notes: [] };
+const WATER_MAP = Object.fromEntries((FDATA.waterTypes || []).map(w => [w.id, w]));
+const FISH_MAP = Object.fromEntries((FDATA.fish || []).map(f => [f.id, f]));
+let curFishMode = 'fish';
+const expandedFishSpots = {};
+
+function fishSvgFallback(color) {
+  const c = color || '#5eead4';
+  return `<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M12 26c6-10 18-10 26 0-8 10-20 10-26 0zM38 26l9-8v16l-9-8z" fill="${esc(c)}33" stroke="${esc(c)}" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="20" cy="24" r="2" fill="${esc(c)}"/>
+  </svg>`;
+}
+
+function fishIconHtml(item) {
+  const color = (item && item.motif && item.motif.color) || '#5eead4';
+  const svgFb = fishSvgFallback(color);
+  const url = item && item.iconUrl ? String(item.iconUrl) : '';
+  if (!url) return svgFb;
+  return `<img src="${esc(url)}" loading="lazy" alt="${esc(item.name || item.id)}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';"><span style="display:none;width:100%;height:100%;">${svgFb}</span>`;
+}
+
+function setFishMode(mode) {
+  curFishMode = mode;
+  document.querySelectorAll('#fishModeTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.fmode === mode));
+  document.getElementById('fishSubFish').classList.toggle('active', mode === 'fish');
+  document.getElementById('fishSubSpots').classList.toggle('active', mode === 'spots');
+  document.getElementById('fishSubRods').classList.toggle('active', mode === 'rods');
+  document.getElementById('fishFilterBar').style.display = mode === 'rods' ? 'none' : 'flex';
+}
+
+function buildFishingFiltersAndStats() {
+  if (document.getElementById('statTotalFish')) {
+    document.getElementById('statTotalFish').textContent = String(FDATA.meta.totalFish || FDATA.fish.length);
+  }
+  if (document.getElementById('statTotalSpots')) {
+    document.getElementById('statTotalSpots').textContent = `${FDATA.spots.length} แมพ · ${FDATA.waterTypes.length} ประเภทแหล่งน้ำ`;
+  }
+
+  const wSel = document.getElementById('fishWaterFilter');
+  wSel.innerHTML = `<option value="ALL">ทุกประเภทแหล่งน้ำ (${FDATA.waterTypes.length})</option>` +
+    FDATA.waterTypes.map(w => `<option value="${esc(w.id)}">${esc(w.name)} (${w.spotCount} แมพ · ${w.fishCount} ชนิด)</option>`).join('');
+
+  const sSel = document.getElementById('fishSpotFilter');
+  sSel.innerHTML = `<option value="ALL">ทุกแมพตกปลา (${FDATA.spots.length})</option>` +
+    FDATA.waterTypes.map(w => {
+      const grp = FDATA.spots.filter(s => s.water === w.id);
+      if (!grp.length) return '';
+      return `<optgroup label="${esc(w.name)} (${grp.length})">` +
+        grp.map(s => `<option value="${esc(s.mapId)}">${esc(s.name)} (${esc(s.mapId)})${s.safe ? ' [ปลอดภัย]' : ''}</option>`).join('') +
+        `</optgroup>`;
+    }).join('');
+
+  renderFishRodsAndTips();
+}
+
+function renderFishCards() {
+  const water = document.getElementById('fishWaterFilter').value;
+  const spotId = document.getElementById('fishSpotFilter').value;
+  const rar = document.getElementById('fishRarityFilter').value;
+  const when = document.getElementById('fishTimeFilter').value;
+  const q = document.getElementById('fishSearchBox').value.trim().toLowerCase();
+
+  const list = FDATA.fish.filter(f => {
+    if (water !== 'ALL' && !(f.waters || []).includes(water)) return false;
+    if (spotId !== 'ALL' && !(f.spots || []).some(s => s.mapId === spotId)) return false;
+    if (rar !== 'ALL' && f.rarity !== rar) return false;
+    if (when !== 'ALL' && f.whenTh !== when) return false;
+    if (q) {
+      const hay = [
+        f.name, f.en, f.id, f.desc, f.rarityTh, f.whenTh, f.rodName,
+        (f.waterNames || []).join(' '),
+        (f.uses || []).join(' '),
+        (f.spots || []).map(s => s.name + ' ' + s.mapId).join(' '),
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('fishCountLabel').textContent = `แสดง ${list.length} / ${FDATA.fish.length} รายการ (ปลาจริง 27 + ของติดเบ็ด 3)`;
+  const grid = document.getElementById('fishCardsGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:34px;background:var(--panel);border:1px solid var(--border);border-radius:14px;">ไม่พบปลาที่ตรงกับตัวกรอง</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(f => {
+    const borderTop = f.isLegend ? '#facc15' : f.isRare ? '#38bdf8' : f.isJunk ? '#78716c' : '#2dd4bf';
+    const allSpots = f.spots || [];
+    const showAll = !!expandedFishSpots[f.id] || allSpots.length <= 6;
+    const shownSpots = showAll ? allSpots : allSpots.slice(0, 6);
+    const hiddenCount = allSpots.length - shownSpots.length;
+
+    const spotChips = shownSpots.map(s => {
+      const wm = WATER_MAP[s.water] || { color: '#5eead4' };
+      return `<button class="spot-chip" data-jump-spot="${esc(s.mapId)}" title="${esc(s.waterName + ' · ' + (s.lvText || '') + ' · ' + (s.cond || ''))}">
+        <span style="width:7px;height:7px;border-radius:99px;background:${esc(wm.color)};display:inline-block;"></span>
+        <span>${esc(s.name)}</span>
+        <span style="color:#fde047;font-weight:700;">${s.basePct != null ? s.basePct + '%' : ''}</span>
+      </button>`;
+    }).join('');
+
+    const usesHtml = (f.uses && f.uses.length)
+      ? `<div class="tip" style="border-left-color:#38bdf8;">${f.uses.map(u => '• ' + esc(u)).join('<br>')}</div>` : '';
+
+    return `
+      <article class="card" style="border-top:3px solid ${borderTop};">
+        <div class="rune-card-head">
+          <div class="rune-art">${fishIconHtml(f)}</div>
+          <div class="rune-head-info">
+            <div class="rune-title-row">
+              <div>
+                <h3 class="card-title" style="font-size:16.5px;">${esc(f.name)}</h3>
+                <div class="rune-en">${esc(f.en || '')} · <code>${esc(f.id)}</code></div>
+              </div>
+              <span class="badge b-rar-${esc(f.rarity)}">${esc(f.rarityTh)}</span>
+            </div>
+            <div class="slots" style="margin-top:6px;">
+              <span class="slot-tag st-s">🕒 ${esc(f.whenTh)}</span>
+              ${(f.waterNames || []).map((wn, idx) => {
+                const wc = (WATER_MAP[(f.waters || [])[idx]] || {}).color || '#5eead4';
+                return `<span class="badge" style="background:${esc(wc)}22;color:${esc(wc)};border:1px solid ${esc(wc)}55;">${esc(wn)}</span>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="effect-box">${esc(f.desc || '—')}</div>
+
+        <div class="fish-stats">
+          <div class="fish-stat"><span class="k">Lv / คันเบ็ด</span><span class="v">Lv ${f.lv || 1} · ขั้น ${f.rodTier || 1}</span></div>
+          <div class="fish-stat"><span class="k">ราคาขาย / XP</span><span class="v" style="color:#fde047;">${f.price || 0}g · +${f.xp || 0}</span></div>
+          <div class="fish-stat"><span class="k">ขนาด / แรงสู้</span><span class="v">${f.sizeMin || 0}–${f.sizeMax || 0} ซม. · ${f.fight || 1}</span></div>
+        </div>
+
+        <div class="rune-who">
+          <div style="margin-bottom:4px;"><b>สถานที่ตกได้ (${allSpots.length} แมพ):</b> <span style="color:var(--muted);font-size:11px;">คลิกชื่อแมพเพื่อดูปลาทั้งหมดในแมพนั้น</span></div>
+          <div class="spot-chips">
+            ${spotChips}
+            ${hiddenCount > 0 ? `<button class="spot-chip" data-expand-fish="${esc(f.id)}" style="border-color:#5eead4;color:#5eead4;">+ ดูอีก ${hiddenCount} แมพ</button>` : ''}
+            ${allSpots.length > 6 && showAll ? `<button class="spot-chip" data-expand-fish="${esc(f.id)}" style="color:var(--muted);">ย่อ</button>` : ''}
+          </div>
+        </div>
+
+        ${usesHtml}
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-expand-fish]').forEach(btn => {
+    btn.onclick = () => {
+      const fid = btn.dataset.expandFish;
+      expandedFishSpots[fid] = !expandedFishSpots[fid];
+      renderFishCards();
+    };
+  });
+  grid.querySelectorAll('[data-jump-spot]').forEach(btn => {
+    btn.onclick = () => {
+      const mid = btn.dataset.jumpSpot;
+      setFishMode('spots');
+      document.getElementById('fishWaterFilter').value = 'ALL';
+      document.getElementById('fishSpotFilter').value = mid;
+      document.getElementById('fishSearchBox').value = '';
+      renderSpotCards();
+    };
+  });
+}
+
+function renderSpotCards() {
+  const water = document.getElementById('fishWaterFilter').value;
+  const spotId = document.getElementById('fishSpotFilter').value;
+  const rar = document.getElementById('fishRarityFilter').value;
+  const q = document.getElementById('fishSearchBox').value.trim().toLowerCase();
+
+  const list = FDATA.spots.filter(s => {
+    if (water !== 'ALL' && s.water !== water) return false;
+    if (spotId !== 'ALL' && s.mapId !== spotId) return false;
+    if (rar !== 'ALL' && !s.fishIds.some(fid => FISH_MAP[fid] && FISH_MAP[fid].rarity === rar)) return false;
+    if (q) {
+      const fishNames = s.fishIds.map(fid => FISH_MAP[fid] ? (FISH_MAP[fid].name + ' ' + fid) : '').join(' ');
+      if (!(s.name + ' ' + s.mapId + ' ' + s.waterName + ' ' + (s.lvText || '') + ' ' + fishNames).toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('spotCountLabel').textContent = `แสดง ${list.length} / ${FDATA.spots.length} แมพ`;
+  const grid = document.getElementById('spotCardsGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:34px;background:var(--panel);border:1px solid var(--border);border-radius:14px;">ไม่พบแมพที่ตรงกับตัวกรอง</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(s => {
+    const wm = WATER_MAP[s.water] || { color: '#5eead4', name: s.waterName };
+    const chips = s.fishIds.map(fid => {
+      const f = FISH_MAP[fid];
+      if (!f) return '';
+      const spObj = (f.spots || []).find(x => x.mapId === s.mapId);
+      const pct = spObj && spObj.basePct != null ? spObj.basePct + '%' : '';
+      return `<div class="spot-fish-chip" data-jump-fish="${esc(f.id)}" title="${esc(f.name + ' · ' + f.rarityTh + (pct ? ' · ' + pct : ''))}">
+        <div class="rune-art-sm">${fishIconHtml(f)}</div>
+        <div style="min-width:0;">
+          <div class="sfn">${esc(f.name)}</div>
+          <div class="sfp">${esc(f.rarityTh)}${pct ? ` · <b style="color:#fde047;">${pct}</b>` : ''}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `
+      <article class="card" style="border-top:3px solid ${esc(wm.color)};">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" style="font-size:16.5px;">${esc(s.name)}</h3>
+            <div class="card-id">${esc(s.mapId)} · ${esc(s.lvText || '')}</div>
+          </div>
+          <span class="badge" style="background:${esc(wm.color)}22;color:${esc(wm.color)};border:1px solid ${esc(wm.color)}55;">${esc(s.waterName)}</span>
+        </div>
+        <div class="slots">
+          ${s.safe ? '<span class="badge sc-both">🛡️ เขตปลอดภัย</span>' : ''}
+          ${s.hasGlow || s.water === 'lava' ? '<span class="badge b-danger">🔥 บ่อลาวา (ต้องใช้คันเบ็ดเงินจันทร์ Lv 3+)</span>' : ''}
+          <span class="badge b-fixed">${s.fishIds.length} รายการในบ่อ</span>
+        </div>
+        <div class="spot-fish-list">${chips}</div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-jump-fish]').forEach(el => {
+    el.onclick = () => {
+      const fid = el.dataset.jumpFish;
+      setFishMode('fish');
+      document.getElementById('fishWaterFilter').value = 'ALL';
+      document.getElementById('fishSpotFilter').value = 'ALL';
+      document.getElementById('fishRarityFilter').value = 'ALL';
+      document.getElementById('fishTimeFilter').value = 'ALL';
+      document.getElementById('fishSearchBox').value = fid;
+      renderFishCards();
+    };
+  });
+}
+
+function renderFishRodsAndTips() {
+  document.getElementById('fishRodsGrid').innerHTML = (FDATA.rods || []).map(rod => {
+    const mats = (rod.mats && rod.mats.length)
+      ? rod.mats.map(m => `${esc(m.name)} ×${m.qty}`).join(' · ')
+      : 'ไม่มี (แจกเริ่มต้น)';
+    return `
+      <div class="card" style="border-top:3px solid ${rod.tier >= 4 ? '#facc15' : rod.tier === 3 ? '#c084fc' : rod.tier === 2 ? '#38bdf8' : '#94a3b8'};">
+        <div class="rune-card-head">
+          <div class="rune-art">${fishIconHtml(rod)}</div>
+          <div class="rune-head-info">
+            <h3 class="card-title" style="font-size:15.5px;">${esc(rod.name)}</h3>
+            <div class="rune-en">ขั้น ${rod.tier} · ต้อง Lv ${rod.lvReq}</div>
+            <div style="font-size:12px;color:#fde047;margin-top:3px;">${rod.coins ? rod.coins.toLocaleString('en-US') + ' เหรียญ' : 'ฟรี'}</div>
+          </div>
+        </div>
+        <div class="effect-box" style="font-size:12.2px;"><b>วัสดุ:</b> ${mats}</div>
+        <div class="tip" style="font-size:12px;">${esc(rod.note || '')}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('fishPerksGrid').innerHTML = (FDATA.perks || []).map(p => `
+    <div class="info-box"><b>Lv ${p.lv}</b> · ${esc(p.text)}</div>
+  `).join('');
+
+  document.getElementById('fishNotesBox').innerHTML = (FDATA.notes || []).map(n => `• ${esc(n)}`).join('<br>');
+}
+
+function renderFishAll() {
+  renderFishCards();
+  renderSpotCards();
+}
+
+/* ════════════════════════════════════════════════════════════
+   6. EVENT WIRING & INIT
+   ════════════════════════════════════════════════════════════ */
+// Flesh Core events
+document.querySelectorAll('#slotTabs .tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#slotTabs .tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curSlot = btn.dataset.slot;
+    render();
+  };
+});
+['groupFilter', 'scopeFilter', 'showS2'].forEach(id => document.getElementById(id).onchange = render);
+document.getElementById('searchBox').oninput = render;
+['cAtk', 'cStacks', 'cBoil', 'cBurst', 'cLong'].forEach(id => document.getElementById(id).oninput = updateCalc);
+
+// Runes events
+['runeClassFilter', 'runeSlotFilter', 'runeRollFilter'].forEach(id => document.getElementById(id).onchange = renderRunes);
+document.getElementById('runeSearchBox').oninput = renderRunes;
+document.querySelectorAll('#runeTierToggle .tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#runeTierToggle .tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curRuneTier = Number(btn.dataset.tier) || 3;
+    cardTierState = {};
+    renderRunes();
+  };
+});
+
+// Border Calculator events
+document.getElementById('bcRuneSelect').onchange = () => { populateCalcFields(false); renderBorderTable(); };
+document.getElementById('bcTierSelect').onchange = () => { populateCalcFields(false); };
+document.getElementById('bcFieldSelect').onchange = () => {
+  const rune = RDATA.runes.find(r => r.id === document.getElementById('bcRuneSelect').value);
+  const tier = Number(document.getElementById('bcTierSelect').value) || 3;
+  const f = getRollFields(rune, tier)[Number(document.getElementById('bcFieldSelect').value) || 0];
+  if (f) document.getElementById('bcValueInput').value = Number(f.cutoffs.plain.toFixed(6));
+  updateBorderCalc();
+};
+document.getElementById('bcValueInput').oninput = updateBorderCalc;
+document.getElementById('bcRangeSlider').oninput = (e) => {
+  const t = Number(e.target.value) / 100;
+  setCalcFromQ(-0.25 + t * 0.35);
+};
+document.querySelectorAll('.preset-btn[data-q]').forEach(btn => {
+  btn.onclick = () => setCalcFromQ(Number(btn.dataset.q));
+});
+
+// Border Table events
+['btCatFilter', 'btTierFilter'].forEach(id => document.getElementById(id).onchange = renderBorderTable);
+document.getElementById('btSearch').oninput = renderBorderTable;
+
+// Global Search events
+document.getElementById('homeQuickSearch').oninput = (e) => {
+  renderSearchItems(document.getElementById('homeSearchResults'), e.target.value, jumpFromSearch);
+};
+document.getElementById('openSearchModal').onclick = () => {
+  document.getElementById('searchModal').classList.add('open');
+  document.getElementById('modalSearchInput').focus();
+};
+document.getElementById('closeSearchModal').onclick = () => {
+  document.getElementById('searchModal').classList.remove('open');
+};
+document.getElementById('searchModal').onclick = (e) => {
+  if (e.target.id === 'searchModal') document.getElementById('searchModal').classList.remove('open');
+};
+document.getElementById('modalSearchInput').oninput = (e) => {
+  renderSearchItems(document.getElementById('modalSearchList'), e.target.value, jumpFromSearch);
+};
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    document.getElementById('searchModal').classList.add('open');
+    document.getElementById('modalSearchInput').focus();
+  } else if (e.key === 'Escape') {
+    document.getElementById('searchModal').classList.remove('open');
+  }
+});
+
+/* ── Market Border Checker (paste full market text or enter val/lo/hi) ── */
+function fmtShort(n) {
+  if (!Number.isFinite(n)) return '—';
+  const r = Math.round(n * 100) / 100;
+  return String(r);
+}
+
+function parseMarketLine(raw) {
+  const s = String(raw || '').replace(/−/g, '-').replace(/–|—|~/g, '-').replace(/,/g, '');
+  // Match parenthetical range: (6-8.8%) or (+15% - +33%)
+  const rangeMatch = s.match(/\(\s*([+-]?\d+(?:\.\d+)?)\s*%?\s*-\s*([+-]?\d+(?:\.\d+)?)\s*%?\s*\)/);
+  if (!rangeMatch) return null;
+  const lo = Number(rangeMatch[1]);
+  const hi = Number(rangeMatch[2]);
+  const before = s.slice(0, rangeMatch.index);
+  const valMatches = [...before.matchAll(/([+-]?\d+(?:\.\d+)?)/g)];
+  const val = valMatches.length ? Number(valMatches[valMatches.length - 1][1]) : lo;
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || !Number.isFinite(val)) return null;
+  return { val, lo, hi };
+}
+
+function updateMarketChecker() {
+  const val = Number(document.getElementById('mcVal').value);
+  const lo = Number(document.getElementById('mcLo').value);
+  const hi = Number(document.getElementById('mcHi').value);
+  const kpiCard = document.getElementById('mcKpiGrade');
+  const outGrade = document.getElementById('mcOutGrade');
+  const outOdds = document.getElementById('mcOutOdds');
+  const outQ = document.getElementById('mcOutQ');
+  const outRange = document.getElementById('mcOutRange');
+  const outCuts = document.getElementById('mcOutCuts');
+  const outBase = document.getElementById('mcOutBase');
+  const pin = document.getElementById('mcPin');
+  const pinLbl = document.getElementById('mcPinLbl');
+  const axis = document.getElementById('mcBarAxis');
+
+  if (!Number.isFinite(val) || !Number.isFinite(lo) || !Number.isFinite(hi) || Math.abs(hi - lo) < 1e-9) {
+    outGrade.textContent = 'กรอกช่วงให้ครบ';
+    outGrade.style.color = '#cbd5e1';
+    outOdds.textContent = 'ต้องมีค่าต่ำสุด ≠ สูงสุด';
+    outQ.textContent = '—';
+    outRange.textContent = '—';
+    outCuts.innerHTML = '—';
+    outBase.textContent = '—';
+    return;
+  }
+
+  const res = BDATA.helpers.classify(val, lo, hi);
+  const plain = res.plainValue;
+  const gold = res.goldValue;
+  const plainTop = gold > lo ? gold - 0.01 : gold + 0.01;
+  const pctPos = Math.max(0, Math.min(100, res.rangePct != null ? res.rangePct : 0));
+
+  pin.style.left = pctPos + '%';
+  pinLbl.style.left = pctPos + '%';
+  pinLbl.textContent = fmtShort(val);
+
+  const labelSuffix = res.key === 'gold' ? ' (ทอง)' : res.key === 'plain' ? ' (เขียว)' : res.key === 'grey' ? ' (เทา)' : '';
+  outGrade.textContent = res.label + labelSuffix;
+  outGrade.style.color = res.darkTextHex || res.color;
+  kpiCard.style.borderColor = res.darkBorderHex || res.borderHex;
+  kpiCard.style.background = res.darkBgHex || 'rgba(8,13,23,0.72)';
+
+  outOdds.textContent = res.oddsPct != null
+    ? `โอกาสทอยได้ขอบสีนี้: ${res.oddsPct}%${res.outOfRange ? ' · *นอกช่วง' : ''}`
+    : 'ค่าคงที่';
+  outQ.textContent = res.pct != null ? `${res.pct >= 0 ? '+' : ''}${res.pct}%` : '—';
+  outRange.textContent = `ตำแหน่ง ${res.rangePct != null ? res.rangePct : '—'}% ของช่วง (${fmtShort(lo)}–${fmtShort(hi)})`;
+
+  outCuts.innerHTML = `<span style="color:#cbd5e1;">เทา ${lo.toFixed(2)}–${(plain - (hi >= lo ? 0.01 : -0.01)).toFixed(2)}</span> · <span style="color:#5eead4;">เขียว ${plain.toFixed(2)}–${plainTop.toFixed(2)}</span> · <span style="color:#ffd166;">ทอง ${gold.toFixed(2)}–${hi.toFixed(2)}</span>`;
+  outBase.textContent = `ฐาน (0%) = ${plain.toFixed(2)} · ทอง (+5%) = ${gold.toFixed(2)} · เต็ม (+10%) = ${hi.toFixed(2)}`;
+
+  axis.innerHTML = `<span>${fmtShort(lo)}</span><span>${fmtShort(plain)} (ปกติ)</span><span>${fmtShort(gold)} (ทอง)</span><span>${fmtShort(hi)}</span>`;
+
+  // Guaranteed Gold / Plain verdict (accounting for 1-decimal rounding ±0.05)
+  const asc = hi >= lo;
+  const EPS = 1e-9;
+  const worstGoldOk = asc ? (val - 0.05 >= gold - EPS) : (val + 0.05 <= gold + EPS);
+  const bestGoldOk = asc ? (val + 0.05 > gold - EPS) : (val - 0.05 < gold + EPS);
+  const worstPlainOk = asc ? (val - 0.05 >= plain - EPS) : (val + 0.05 <= plain + EPS);
+  const bestPlainOk = asc ? (val + 0.05 > plain - EPS) : (val - 0.05 < plain + EPS);
+  const ggVal = asc ? Math.ceil((gold + 0.05 - EPS) / 0.1) * 0.1 : Math.floor((gold - 0.05 + EPS) / 0.1) * 0.1;
+  const ggStr = asc ? `≥ ${ggVal.toFixed(1)}%` : `≤ ${ggVal.toFixed(1)}%`;
+
+  const verdictEl = document.getElementById('mcVerdict');
+  if (verdictEl) {
+    if (worstGoldOk) {
+      verdictEl.className = 'mc-verdict v-safe-gold';
+      verdictEl.innerHTML = `<span>✅ การันตีทอง 100%</span><span style="font-size:12px;font-weight:600;">แม้เผื่อปัดเศษ ±0.05% ก็ยังอยู่เหนือเกณฑ์ทอง (${gold.toFixed(2)}%)</span>`;
+    } else if (bestGoldOk && !worstGoldOk) {
+      verdictEl.className = 'mc-verdict v-risk';
+      verdictEl.innerHTML = `<span>⚠️ เสี่ยง! อาจเป็น ปกติ หรือ ทอง</span><span style="font-size:12px;font-weight:700;">ถ้าอยากการันตีทอง 100% ควรซื้อ ${ggStr}</span>`;
+    } else if (worstPlainOk) {
+      verdictEl.className = 'mc-verdict v-safe-plain';
+      verdictEl.innerHTML = `<span>✅ การันตีปกติ (เขียว)</span><span style="font-size:12px;font-weight:600;">อยากได้ทองการันตี 100% ให้หา ${ggStr}</span>`;
+    } else if (bestPlainOk && !worstPlainOk) {
+      verdictEl.className = 'mc-verdict v-risk';
+      verdictEl.innerHTML = `<span>⚠️ เสี่ยง! อาจเป็น ต่ำ หรือ ปกติ</span><span style="font-size:12px;font-weight:600;">ถ้าต้องการทองการันตี 100% ให้หา ${ggStr}</span>`;
+    } else {
+      verdictEl.className = 'mc-verdict v-safe-grey';
+      verdictEl.innerHTML = `<span>❌ การันตีต่ำ (เทา)</span><span style="font-size:12px;font-weight:600;">อยากได้ทองการันตี 100% ให้หา ${ggStr}</span>`;
+    }
+  }
+
+  // Rounding ambiguity warning (±0.05 for 1-decimal display rounding in game client)
+  const warnEl = document.getElementById('mcWarnRounding');
+  if (warnEl) {
+    const nearPlain = Math.abs(val - plain) <= 0.05 + 1e-9;
+    const nearGold = Math.abs(val - gold) <= 0.05 + 1e-9;
+    if (nearPlain || nearGold) {
+      const span = hi - lo;
+      const qFromVal = (v) => Math.round((-0.25 + ((v - lo) / span) * 0.35) * 1000) / 10;
+      const rawLo = Math.max(Math.min(lo, hi), val - 0.05);
+      const rawHi = Math.min(Math.max(lo, hi), val + 0.05);
+      const qA = qFromVal(hi >= lo ? rawLo : rawHi);
+      const qB = qFromVal(hi >= lo ? rawHi : rawLo);
+      const fSgn = (q) => (q >= 0 ? '+' : '') + q.toFixed(1) + '%';
+      if (nearGold) {
+        warnEl.style.display = 'block';
+        warnEl.innerHTML = `⚠️ <b>ค่าที่แสดงอาจปัดเศษ!</b> เกมปัดเป็นทศนิยม 1 ตำแหน่ง ดังนั้น <b>${fmtShort(val)}%</b> (ค่าจริงราว <code>${rawLo.toFixed(2)}%–${rawHi.toFixed(2)}%</code>) อาจเป็น <b><span style="color:#5eead4;">ปกติ</span> (${fSgn(qA)}..+4.9%)</b> หรือ <b><span style="color:#ffd166;">ทอง</span> (+5.0%..${fSgn(qB)})</b> — ให้ดูป้ายสีเกรดจริงหรือเลข <code>+X.X%</code> ในชื่อรูน!`;
+      } else {
+        warnEl.style.display = 'block';
+        warnEl.innerHTML = `⚠️ <b>ค่าที่แสดงอาจปัดเศษ!</b> เกมปัดเป็นทศนิยม 1 ตำแหน่ง ดังนั้น <b>${fmtShort(val)}%</b> (ค่าจริงราว <code>${rawLo.toFixed(2)}%–${rawHi.toFixed(2)}%</code>) อาจเป็น <b><span style="color:#cbd5e1;">ต่ำ</span> (${fSgn(qA)}..−0.1%)</b> หรือ <b><span style="color:#5eead4;">ปกติ</span> (+0.0%..${fSgn(qB)})</b> — ให้ดูป้ายสีเกรดจริงในเกม!`;
+      }
+    } else {
+      warnEl.style.display = 'none';
+    }
+  }
+}
+
+// Market Checker events
+document.getElementById('mcPaste').oninput = (e) => {
+  const parsed = parseMarketLine(e.target.value);
+  if (parsed) {
+    document.getElementById('mcVal').value = parsed.val;
+    document.getElementById('mcLo').value = parsed.lo;
+    document.getElementById('mcHi').value = parsed.hi;
+    updateMarketChecker();
+  }
+};
+['mcVal', 'mcLo', 'mcHi'].forEach(id => {
+  document.getElementById(id).oninput = updateMarketChecker;
+});
+document.querySelectorAll('.mc-ex[data-line]').forEach(btn => {
+  btn.onclick = () => {
+    const line = btn.dataset.line;
+    document.getElementById('mcPaste').value = line;
+    const parsed = parseMarketLine(line);
+    if (parsed) {
+      document.getElementById('mcVal').value = parsed.val;
+      document.getElementById('mcLo').value = parsed.lo;
+      document.getElementById('mcHi').value = parsed.hi;
+      updateMarketChecker();
+    }
+  };
+});
+
+// Fishing events
+document.querySelectorAll('#fishModeTabs .tab').forEach(btn => {
+  btn.onclick = () => setFishMode(btn.dataset.fmode);
+});
+['fishWaterFilter', 'fishSpotFilter', 'fishRarityFilter', 'fishTimeFilter'].forEach(id => {
+  document.getElementById(id).onchange = renderFishAll;
+});
+document.getElementById('fishSearchBox').oninput = renderFishAll;
+
+/* ════════════════════════════════════════════════════════════
+   5C. ITEM & DROP SEARCH (data-items.js)
+   ════════════════════════════════════════════════════════════ */
+const ITEM_DATA = window.NC_ITEM_DATA || { meta: {}, maps: {}, monsters: {}, items: [] };
+let selectedItemId = '';
+let suggestIndex = -1;
+
+function itemIconHtml(it, sizeCls) {
+  const fallback = `<svg viewBox="0 0 32 32" width="24" height="24"><rect x="6" y="6" width="20" height="20" rx="5" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/><text x="16" y="20" text-anchor="middle" font-size="11" fill="#fde047">?</text></svg>`;
+  if (!it || !it.ic) return `<div class="${sizeCls}">${fallback}</div>`;
+  const fbEsc = fallback.replace(/"/g, '&quot;');
+  return `<div class="${sizeCls}"><img src="${esc(it.ic)}" loading="lazy" alt="${esc(it.n)}" onerror="this.parentNode.innerHTML='${fbEsc}'"></div>`;
+}
+
+function formatRate(pct) {
+  if (!pct || pct <= 0) return 'ดรอปพิเศษ';
+  return (pct >= 1 ? pct.toFixed(1).replace(/\.0$/, '') : pct.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')) + '%';
+}
+
+function filterItemList() {
+  const q = (document.getElementById('itemSearchInput').value || '').trim().toLowerCase();
+  const cat = document.getElementById('itemCatFilter').value;
+  return ITEM_DATA.items.filter(it => {
+    if (cat === 'HAS_DROP' && (!it.dr || !it.dr.length)) return false;
+    if (cat === 'weapon' && it.s !== 'weapon' && it.s !== 'shield') return false;
+    if (cat === 'armor' && !['head', 'body', 'pants', 'shoes', 'acc', 'hat', 'glasses', 'face', 'back'].includes(it.s)) return false;
+    if (cat === 'mat' && it.s !== 'mat') return false;
+    if (q) {
+      const hay = (it.n + ' ' + it.id + ' ' + it.k).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderItemDetail(it) {
+  const box = document.getElementById('itemDetailBox');
+  if (!it) { box.innerHTML = ''; return; }
+  const drops = it.dr || [];
+  let dropHtml = '';
+  if (!drops.length) {
+    dropHtml = `<div style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid var(--border);color:#94a3b8;font-size:13px;">
+      ไม่พบข้อมูลดรอปจากมอนสเตอร์โดยตรงในฐานข้อมูล (อาจได้จากการคราฟต์, กล่องสุ่ม, ร้านค้า, เควสต์ หรือตกปลา)
+    </div>`;
+  } else {
+    dropHtml = `<div style="margin-top:14px;font-size:13.5px;font-weight:700;color:#fde047;">👾 มอนสเตอร์ที่ดรอป (${drops.length} ชนิด) &amp; สถานที่พบมอน:</div>
+      <div class="drop-mon-grid">
+        ${drops.map(([monId, rate, isBoss]) => {
+          const mon = ITEM_DATA.monsters[monId] || { n: monId, b: isBoss, m: [] };
+          const bossFlag = mon.b || isBoss;
+          const mapPills = (mon.m && mon.m.length)
+            ? mon.m.map(mid => {
+                const mp = ITEM_DATA.maps[mid];
+                const nm = mp ? mp.n : mid;
+                const area = mp && mp.a && mp.a !== nm ? ` (${mp.a})` : '';
+                const lv = mp && Array.isArray(mp.lv) ? ` · Lv ${mp.lv[0]}–${mp.lv[1]}` : '';
+                return `<span class="map-pill">📍 ${esc(nm + area + lv)}</span>`;
+              }).join(' ')
+            : `<span class="map-pill" style="color:#94a3b8;">📍 ไม่ระบุแมพ / ดันเจี้ยนพิเศษ</span>`;
+          return `<div class="drop-mon-card ${bossFlag ? 'boss' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <b style="color:${bossFlag ? '#fde047' : '#f8fafc'};font-size:14px;">${bossFlag ? '👑 ' : ''}${esc(mon.n)}</b>
+              <span class="badge ${bossFlag ? 'b-gold' : 'sc-both'}">${formatRate(rate)}</span>
+            </div>
+            <div style="font-size:11px;color:#94a3b8;font-family:monospace;">${esc(monId)}${mon.lv ? ' · Lv ' + mon.lv : ''}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;">${mapPills}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  box.innerHTML = `<div class="item-detail-card">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+      ${itemIconHtml(it, 'item-icon-lg')}
+      <div style="flex:1;min-width:220px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-size:20px;color:#fde047;">${esc(it.n)}</h2>
+          <span class="badge b-atk">${esc(it.k)}</span>
+          ${it.lv ? `<span class="badge sc-all">Lv ${it.lv}</span>` : ''}
+          ${it.p ? `<span class="badge b-grey">ขาย ${it.p.toLocaleString('en-US')} เหรียญ</span>` : ''}
+        </div>
+        <div style="font-size:12px;color:#94a3b8;font-family:monospace;margin-top:3px;">ID: ${esc(it.id)} · ความหายาก: ${esc(it.r)}</div>
+        ${it.d ? `<div style="margin-top:8px;font-size:13px;color:#cbd5e1;">${esc(it.d)}</div>` : ''}
+      </div>
+    </div>
+    ${dropHtml}
+  </div>`;
+}
+
+function selectItemById(id) {
+  const it = ITEM_DATA.items.find(x => x.id === id);
+  if (!it) return;
+  selectedItemId = id;
+  document.getElementById('itemSearchInput').value = it.n;
+  document.getElementById('itemSuggest').classList.remove('open');
+  renderItemDetail(it);
+  document.getElementById('itemDetailBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderItemSuggest() {
+  const sug = document.getElementById('itemSuggest');
+  const q = (document.getElementById('itemSearchInput').value || '').trim().toLowerCase();
+  if (!q) { sug.classList.remove('open'); sug.innerHTML = ''; return; }
+  const matches = ITEM_DATA.items.filter(it => (it.n + ' ' + it.id).toLowerCase().includes(q)).slice(0, 18);
+  if (!matches.length) {
+    sug.innerHTML = '<div style="padding:12px;color:#94a3b8;font-size:13px;">ไม่พบไอเท็มที่ตรงกับคำค้น</div>';
+    sug.classList.add('open');
+    return;
+  }
+  suggestIndex = -1;
+  sug.innerHTML = matches.map((it, idx) => `
+    <div class="item-suggest-row" data-iid="${esc(it.id)}" data-idx="${idx}">
+      ${itemIconHtml(it, 'item-icon-sm')}
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;font-size:13.5px;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.n)}</div>
+        <div style="font-size:11px;color:#94a3b8;">${esc(it.k)}${it.lv ? ' · Lv ' + it.lv : ''} · <code>${esc(it.id)}</code></div>
+      </div>
+      <span class="badge ${it.dr.length ? 'sc-both' : 'b-grey'}">${it.dr.length ? it.dr.length + ' มอนดรอป' : 'ไม่มีดรอป'}</span>
+    </div>
+  `).join('');
+  sug.classList.add('open');
+  sug.querySelectorAll('.item-suggest-row').forEach(row => {
+    row.onmousedown = (e) => { e.preventDefault(); selectItemById(row.dataset.iid); };
+  });
+}
+
+function renderItemQuickGrid() {
+  const list = filterItemList();
+  const shown = list.slice(0, 60);
+  document.getElementById('itemListCount').textContent = `พบ ${list.length.toLocaleString('en-US')} ชิ้น (แสดง ${shown.length} ชิ้น)`;
+  const grid = document.getElementById('itemQuickGrid');
+  if (!shown.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:24px;">ไม่พบไอเท็ม</div>';
+    return;
+  }
+  grid.innerHTML = shown.map(it => `
+    <div class="card" style="padding:11px 12px;cursor:pointer;gap:8px;" data-pick-item="${esc(it.id)}">
+      <div style="display:flex;align-items:center;gap:10px;">
+        ${itemIconHtml(it, 'item-icon-sm')}
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:14px;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.n)}</div>
+          <div style="font-size:11px;color:#94a3b8;">${esc(it.k)}${it.lv ? ' · Lv ' + it.lv : ''}</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#cbd5e1;">
+        <span style="font-family:monospace;color:#64748b;">${esc(it.id)}</span>
+        <span class="badge ${it.dr.length ? 'sc-both' : 'b-grey'}">${it.dr.length ? 'ดรอป ' + it.dr.length + ' ตัว' : 'ไม่มีดรอป'}</span>
+      </div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('[data-pick-item]').forEach(c => {
+    c.onclick = () => selectItemById(c.dataset.pickItem);
+  });
+}
+
+function buildItemsStats() {
+  const m = ITEM_DATA.meta || {};
+  if (document.getElementById('statTotalItems')) document.getElementById('statTotalItems').textContent = (m.totalItems || ITEM_DATA.items.length).toLocaleString('en-US');
+  if (document.getElementById('statTotalItemDrops')) document.getElementById('statTotalItemDrops').textContent = `${(m.withDrops || 0).toLocaleString('en-US')} ชิ้นมีจุดดรอป`;
+  if (document.getElementById('itemHeaderTotal')) document.getElementById('itemHeaderTotal').textContent = (m.totalItems || ITEM_DATA.items.length).toLocaleString('en-US');
+  if (document.getElementById('itemHeaderDrops')) document.getElementById('itemHeaderDrops').textContent = (m.withDrops || 0).toLocaleString('en-US');
+  if (document.getElementById('itemHeaderMons')) document.getElementById('itemHeaderMons').textContent = (m.totalMonsters || 0).toLocaleString('en-US');
+}
+
+const itemInp = document.getElementById('itemSearchInput');
+itemInp.oninput = () => { renderItemSuggest(); renderItemQuickGrid(); };
+itemInp.onfocus = () => { if (itemInp.value.trim()) renderItemSuggest(); };
+itemInp.onblur = () => { setTimeout(() => document.getElementById('itemSuggest').classList.remove('open'), 150); };
+itemInp.onkeydown = (e) => {
+  const sug = document.getElementById('itemSuggest');
+  const rows = [...sug.querySelectorAll('.item-suggest-row')];
+  if (!sug.classList.contains('open') || !rows.length) return;
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    suggestIndex = Math.min(rows.length - 1, suggestIndex + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    suggestIndex = Math.max(0, suggestIndex - 1);
+  } else if (e.key === 'Enter' && suggestIndex >= 0 && rows[suggestIndex]) {
+    e.preventDefault();
+    selectItemById(rows[suggestIndex].dataset.iid);
+    return;
+  } else return;
+  rows.forEach((r, i) => r.classList.toggle('active', i === suggestIndex));
+};
+document.getElementById('itemCatFilter').onchange = renderItemQuickGrid;
+document.getElementById('itemClearBtn').onclick = () => {
+  itemInp.value = '';
+  selectedItemId = '';
+  document.getElementById('itemSuggest').classList.remove('open');
+  document.getElementById('itemDetailBox').innerHTML = '';
+  renderItemQuickGrid();
+};
+
+/* ════════════════════════════════════════════════════════════
+   5D. SKILL & RUNE COMPATIBILITY (data-skill-runes.js)
+   ════════════════════════════════════════════════════════════ */
+const SR_DATA = window.NC_SKILL_RUNE_DATA || { meta: {}, groups: [], professions: [], skills: {}, runes: {}, fitsBySkill: {}, basicFitsByClass: {} };
+let srProfId = (SR_DATA.professions[1] && SR_DATA.professions[1].id) || (SR_DATA.professions[0] && SR_DATA.professions[0].id) || '';
+let srClassId = '';
+let srSkillId = '';
+let srGroup = 'ALL';
+let srTier = 3;
+
+function getSrProf() {
+  return (SR_DATA.professions || []).find(p => p.id === srProfId) || (SR_DATA.professions || [])[0] || null;
+}
+
+function getSrClass(prof) {
+  if (!prof || !prof.classes.length) return null;
+  return prof.classes.find(c => c.id === srClassId) || prof.classes[0];
+}
+
+function getSrSkillsForClass(prof, cls, includeParent) {
+  if (!prof || !cls) return [];
+  const seen = new Set();
+  const list = [];
+  const addSk = (sid, fromName, isOwn) => {
+    if (seen.has(sid) || !SR_DATA.skills[sid]) return;
+    seen.add(sid);
+    list.push({ sid, sk: SR_DATA.skills[sid], fromName, isOwn });
+  };
+  for (const sid of cls.skills || []) addSk(sid, cls.name, true);
+  if (includeParent && cls.chain && cls.chain.length > 1) {
+    for (let i = 1; i < cls.chain.length; i++) {
+      const pid = cls.chain[i];
+      const pCls = prof.classes.find(c => c.id === pid);
+      if (pCls) {
+        for (const sid of pCls.skills || []) addSk(sid, pCls.name, false);
+      }
+    }
+  }
+  addSk('bl_basic', cls.name, true);
+  return list;
+}
+
+function renderSrProfessions() {
+  const profs = SR_DATA.professions || [];
+  const profCount = document.getElementById('srProfCount');
+  if (profCount) profCount.textContent = `${profs.length} อาชีพ`;
+  const el = document.getElementById('srProfList');
+  if (!el) return;
+  el.innerHTML = profs.map(p => `
+    <button class="sr-chip ${p.id === srProfId ? 'active' : ''}" data-srprof="${esc(p.id)}">${esc(p.name)}</button>
+  `).join('');
+  el.querySelectorAll('[data-srprof]').forEach(btn => {
+    btn.onclick = () => {
+      srProfId = btn.dataset.srprof;
+      srClassId = '';
+      srSkillId = '';
+      renderSkillRunesAll();
+    };
+  });
+}
+
+function renderSrClasses() {
+  const prof = getSrProf();
+  const classes = prof ? prof.classes : [];
+  const cls = getSrClass(prof);
+  if (cls) srClassId = cls.id;
+  const clsCount = document.getElementById('srClassCount');
+  if (clsCount) clsCount.textContent = `${classes.length} คลาส`;
+  const el = document.getElementById('srClassList');
+  if (!el) return;
+  el.innerHTML = classes.map(c => `
+    <button class="sr-chip ${c.id === srClassId ? 'active' : ''}" data-srcls="${esc(c.id)}">
+      <span class="sr-tier-tag">C${c.tier || 1}</span>${esc(c.name)}
+    </button>
+  `).join('');
+  el.querySelectorAll('[data-srcls]').forEach(btn => {
+    btn.onclick = () => {
+      srClassId = btn.dataset.srcls;
+      srSkillId = '';
+      renderSkillRunesAll();
+    };
+  });
+}
+
+function renderSrSkills() {
+  const prof = getSrProf();
+  const cls = getSrClass(prof);
+  const incParent = document.getElementById('srIncludeParent') ? document.getElementById('srIncludeParent').checked : true;
+  const list = getSrSkillsForClass(prof, cls, incParent);
+  if (!list.some(x => x.sid === srSkillId)) {
+    srSkillId = list[0] ? list[0].sid : '';
+  }
+  const el = document.getElementById('srSkillList');
+  if (!el) return;
+  el.innerHTML = list.map(x => `
+    <button class="sr-chip ${x.sid === srSkillId ? 'active' : ''}" data-srsk="${esc(x.sid)}" title="${esc(x.fromName)}">
+      ${x.sid === 'bl_basic' ? '⚔️ ' : ''}${esc(x.sk.name)}${!x.isOwn ? ` <span class="sr-tier-tag">${esc(x.fromName)}</span>` : ''}
+    </button>
+  `).join('');
+  el.querySelectorAll('[data-srsk]').forEach(btn => {
+    btn.onclick = () => {
+      srSkillId = btn.dataset.srsk;
+      renderSrSkills();
+      renderSrResults();
+    };
+  });
+}
+
+function renderSrResults() {
+  const prof = getSrProf();
+  const cls = getSrClass(prof);
+  const sk = SR_DATA.skills[srSkillId];
+  const sumEl = document.getElementById('srSkillSummary');
+  const resEl = document.getElementById('srRuneResults');
+  const cntEl = document.getElementById('srMatchCount');
+  if (!sk || !sumEl || !resEl) return;
+
+  const onLabels = (SR_DATA.meta && SR_DATA.meta.onLabels) || {};
+  const kindBadges = (sk.kinds || []).filter(k => k !== 'kshot').map(k => `<span class="badge b-def">${esc(onLabels[k] || k)}</span>`).join('');
+  const slotLvTxt = (sk.runeLv || []).map((lv, i) => `ช่อง ${i + 1}: Lv ${lv}`).join(' · ');
+  sumEl.innerHTML = `
+    <div>
+      <div style="font-size:16px;font-weight:800;color:#f8fafc;">${sk.id === 'bl_basic' ? '⚔️ ' : ''}${esc(sk.name)} <span style="font-size:12px;color:#94a3b8;font-weight:500;">(${esc(cls ? cls.name : '')})</span></div>
+      <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span style="font-size:12px;color:#cbd5e1;">ใส่รูนชนิด:</span>
+        ${kindBadges}
+        ${sk.noWide ? '<span class="badge b-atk">ยกเว้นรูนขยาย</span>' : ''}
+      </div>
+    </div>
+    <div style="text-align:right;font-size:12px;color:#cbd5e1;">
+      <div>ปลดช่องรูน: <strong style="color:#fde047;">${esc(slotLvTxt || '—')}</strong></div>
+      <div style="color:#94a3b8;font-size:11px;margin-top:2px;">ID: <code>${esc(sk.id)}</code></div>
+    </div>
+  `;
+
+  const fitKeys = sk.id === 'bl_basic'
+    ? ((cls && SR_DATA.basicFitsByClass[cls.id]) || [])
+    : (SR_DATA.fitsBySkill[sk.id] || []);
+  const q = ((document.getElementById('srSearchBox') && document.getElementById('srSearchBox').value) || '').trim().toLowerCase();
+
+  const matchedRunes = fitKeys
+    .map(k => SR_DATA.runes[k])
+    .filter(Boolean)
+    .filter(r => {
+      if (srGroup !== 'ALL' && r.group !== srGroup) return false;
+      if (q) {
+        const hay = `${r.id} ${r.n} ${r.onTh} ${(r.t || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+  if (cntEl) cntEl.textContent = `ใส่ได้ ${matchedRunes.length} รูน`;
+
+  const groupsToShow = (SR_DATA.groups || []).filter(g => srGroup === 'ALL' || g.id === srGroup);
+  const html = groupsToShow.map(g => {
+    const items = matchedRunes.filter(r => r.group === g.id);
+    if (!items.length) return '';
+    return `
+      <div class="sr-group-block">
+        <div class="sr-group-hdr">
+          <h3>${esc(g.label)} <span class="badge b-plain">${items.length} รูน</span></h3>
+          <span style="font-size:11.5px;color:var(--muted);">${esc(g.desc)}</span>
+        </div>
+        <div class="sr-rune-grid">
+          ${items.map(r => {
+            const rObj = (RDATA.runes || []).find(x => x.id === r.id);
+            const ico = r.iconUrl
+              ? `<img src="${esc(r.iconUrl)}" loading="lazy" alt="${esc(r.n)}">`
+              : (rObj ? runeSvg(rObj) : '🔮');
+            const tierTxt = (r.t && r.t[srTier - 1]) || (r.t && r.t[r.t.length - 1]) || '';
+            const extraBadges = [
+              `<span class="badge b-grey" style="font-size:10px;">${esc(r.onTh)}</span>`,
+              r.ng ? '<span class="badge b-gold" style="font-size:10px;">รูนเฉพาะสกิล</span>' : '',
+              r.gun ? '<span class="badge b-atk" style="font-size:10px;">เฉพาะปืน</span>' : '',
+              r.wield ? '<span class="badge b-atk" style="font-size:10px;">เฉพาะจอมเวทไฟ</span>' : '',
+              r.ice ? '<span class="badge b-def" style="font-size:10px;">เฉพาะจอมเวทน้ำแข็ง</span>' : ''
+            ].filter(Boolean).join('');
+            return `
+              <div class="sr-rune-card">
+                <div class="sr-rune-ico">${ico}</div>
+                <div class="sr-rune-body">
+                  <div class="sr-rune-title">${esc(r.n)} ${extraBadges}</div>
+                  <div class="sr-rune-desc">${esc(tierTxt)}</div>
+                  ${r.clash ? `<div class="sr-rune-note">⚠️ ${esc(r.clash)}</div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).filter(Boolean).join('');
+
+  resEl.innerHTML = html || '<div class="sr-group-block" style="text-align:center;color:var(--muted);">ไม่พบรูนที่ตรงเงื่อนไข</div>';
+}
+
+function renderSkillRunesAll() {
+  renderSrProfessions();
+  renderSrClasses();
+  renderSrSkills();
+  renderSrResults();
+}
+
+function buildSkillRunesUI() {
+  const hdr = document.getElementById('srHeaderRunes');
+  if (hdr && SR_DATA.meta && SR_DATA.meta.totalRunes) hdr.textContent = SR_DATA.meta.totalRunes;
+  const incChk = document.getElementById('srIncludeParent');
+  if (incChk) incChk.onchange = () => { renderSrSkills(); renderSrResults(); };
+  const grpTabs = document.getElementById('srGroupTabs');
+  if (grpTabs) {
+    grpTabs.querySelectorAll('[data-srgrp]').forEach(btn => {
+      btn.onclick = () => {
+        srGroup = btn.dataset.srgrp;
+        grpTabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+        renderSrResults();
+      };
+    });
+  }
+  const tierTabs = document.getElementById('srTierTabs');
+  if (tierTabs) {
+    tierTabs.querySelectorAll('[data-srtier]').forEach(btn => {
+      btn.onclick = () => {
+        srTier = Number(btn.dataset.srtier) || 3;
+        tierTabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+        renderSrResults();
+      };
+    });
+  }
+  const srch = document.getElementById('srSearchBox');
+  if (srch) srch.oninput = renderSrResults;
+  renderSkillRunesAll();
+}
+
+// Boot
+render();
+updateCalc();
+buildRuneFiltersAndStats();
+renderBorderRules();
+renderRunes();
+populateCalcFields(false);
+renderBorderTable();
+updateMarketChecker();
+buildFishingFiltersAndStats();
+renderFishAll();
+buildItemsStats();
+renderItemQuickGrid();
+buildSkillRunesUI();
+
+// Apply initial hash route
+const initHash = (location.hash || '').replace('#', '');
+if (initHash === 'flesh' || initHash === 'runes' || initHash === 'borders' || initHash === 'fishing' || initHash === 'items' || initHash === 'skillrunes') {
+  switchView(initHash, { skipHash: true, keepScroll: true });
+}
+</script>
+</body>
+</html>
